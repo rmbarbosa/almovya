@@ -23,7 +23,8 @@ window.ALMOVYA_I18N = {
       consent: "Precisamos desta autorização para lhe responder.",
       sending: "A enviar…",
       sent:    "Pedido enviado. Respondemos em 24 horas úteis.",
-      fix:     "Falta preencher alguns campos."
+      fix:     "Falta preencher alguns campos.",
+      failed:  "Não foi possível enviar. Tente de novo, ou escreva para reservas@almovya.com."
     },
     _aria: { menuOpen: "Abrir menu", menuClose: "Fechar menu" },
 
@@ -45,7 +46,7 @@ window.ALMOVYA_I18N = {
     "rail.excerpt":   "Excerto",
     "rail.contact":   "Contacto",
 
-    "hero.eyebrow": "Planeamento privado e brokering · Lisboa",
+    "hero.eyebrow": "Planeamento privado e brokering · Porto",
     "hero.title1":  "Não vendemos destinos.",
     "hero.title2":  "Traçamos ",
     "hero.title3":  "o percurso",
@@ -118,7 +119,7 @@ window.ALMOVYA_I18N = {
     "con.dt.phone": "Telefone",
     "con.dt.mail":  "Email",
     "con.dt.hours": "Horário",
-    "con.hours":    "Segunda a sexta, 09:00–19:00 (WEST)",
+    "con.hours":    "Segunda a sexta, 9h30–20h00 · Sábado, 9h30–19h00",
 
     "form.name":     "Nome",
     "form.email":    "Email",
@@ -134,7 +135,7 @@ window.ALMOVYA_I18N = {
     "form.consent":  "Autorizo a Almovya a contactar-me sobre este pedido.",
     "form.send":     "Enviar pedido",
 
-    "foot.tag":     "Planeamento privado de viagens e brokering · Lisboa",
+    "foot.tag":     "Planeamento privado de viagens e brokering · Porto",
     "foot.legal":   "© 2026 Almovya. RNAVT 0000.",
     "foot.privacy": "Privacidade",
     "foot.terms":   "Termos"
@@ -159,7 +160,8 @@ window.ALMOVYA_I18N = {
       consent: "We need this permission to reply to you.",
       sending: "Sending…",
       sent:    "Request sent. We reply within one business day.",
-      fix:     "A few fields still need filling in."
+      fix:     "A few fields still need filling in.",
+      failed:  "We couldn't send that. Try again, or write to reservas@almovya.com."
     },
     _aria: { menuOpen: "Open menu", menuClose: "Close menu" },
 
@@ -181,7 +183,7 @@ window.ALMOVYA_I18N = {
     "rail.excerpt":   "Excerpt",
     "rail.contact":   "Contact",
 
-    "hero.eyebrow": "Private travel planning and brokering · Lisbon",
+    "hero.eyebrow": "Private travel planning and brokering · Porto",
     "hero.title1":  "We don't sell destinations.",
     "hero.title2":  "We plot ",
     "hero.title3":  "the course",
@@ -254,7 +256,7 @@ window.ALMOVYA_I18N = {
     "con.dt.phone": "Telephone",
     "con.dt.mail":  "Email",
     "con.dt.hours": "Hours",
-    "con.hours":    "Monday to Friday, 09:00–19:00 (WEST)",
+    "con.hours":    "Monday to Friday, 9.30am–8pm · Saturday, 9.30am–7pm",
 
     "form.name":     "Name",
     "form.email":    "Email",
@@ -270,7 +272,7 @@ window.ALMOVYA_I18N = {
     "form.consent":  "I allow Almovya to contact me about this request.",
     "form.send":     "Send request",
 
-    "foot.tag":     "Private travel planning and brokering · Lisbon",
+    "foot.tag":     "Private travel planning and brokering · Porto",
     "foot.legal":   "© 2026 Almovya. RNAVT 0000.",
     "foot.privacy": "Privacy",
     "foot.terms":   "Terms"

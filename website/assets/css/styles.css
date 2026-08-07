@@ -155,13 +155,26 @@ body[data-register="dark"]  .masthead { --mast-fg: var(--salt); --mast-bg: rgba(
   padding-block: .8rem;
 }
 
-.mark { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; margin-right: auto; }
-.mark__glyph { width: 26px; height: 26px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.1; }
-.mark__glyph .mark__node { fill: var(--verdigris); stroke: none; opacity: .45; }
-.mark__glyph .mark__node.is-filled { opacity: 1; }
-.mark__word {
-  font-family: var(--display); font-size: 1.42rem; letter-spacing: .01em;
+/* Wordmark: serifa em maiúsculas, muito espaçada. Sem brasão — o nome basta. */
+.mark {
+  position: relative; display: inline-block; text-decoration: none; margin-right: auto;
 }
+.mark__word {
+  display: block;
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(.98rem, .92rem + .22vw, 1.16rem);
+  text-transform: uppercase;
+  letter-spacing: .3em;
+  text-indent: .3em;          /* devolve ao centro o espaço que o tracking acrescenta à direita */
+  line-height: 1.4;
+}
+.mark::after {
+  content: ""; position: absolute; left: 0; right: .3em; bottom: -.15em; height: 1px;
+  background: var(--verdigris);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .55s var(--ease);
+}
+.mark:hover::after, .mark:focus-visible::after { transform: scaleX(1); }
 
 .mainnav { display: flex; gap: 2rem; }
 .mainnav a {
@@ -269,45 +282,43 @@ body[data-register="dark"]  .rail { --mast-fg: var(--salt); }
   overflow: hidden;
 }
 
-.hero__media { position: absolute; inset: 0; z-index: -2; }
-.hero__media img {
-  width: 100%; height: 100%; object-fit: cover; object-position: center 62%;
-  filter: saturate(.72) contrast(1.04);
+/* Assinatura: o percurso mostrado em quatro planos, um de cada vez */
+.hero__stage { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+
+.hero__slide {
+  position: absolute; inset: 0; margin: 0;
+  opacity: 0; transition: opacity 1.6s var(--ease);
 }
-.hero__media::after {
+.hero__slide.is-on { opacity: 1; }
+
+.hero__slide img {
+  width: 100%; height: 100%; object-fit: cover;
+  object-position: center 45%;
+  filter: saturate(1.04) contrast(1.02);
+}
+
+/* Em ecrã largo, o motivo de cada plano puxa-se para a direita,
+   longe da coluna de tipografia */
+@media (min-width: 961px) {
+  .hero__slide[data-slide="0"] img { object-position: 55% 55%; }
+  .hero__slide[data-slide="1"] img { object-position: 50% 50%; }
+  .hero__slide[data-slide="2"] img { object-position: 64% 50%; }
+  .hero__slide[data-slide="3"] img { object-position: 58% 72%; }
+}
+
+/* Uma deriva muito lenta, só no plano activo, que acaba parada */
+.hero__slide.is-on img { animation: hero-drift 13s var(--ease) forwards; }
+@keyframes hero-drift { from { transform: scale(1.055); } to { transform: scale(1); } }
+
+.hero__stage::after {
   content: ""; position: absolute; inset: 0;
   background:
-    linear-gradient(101deg, rgba(7,20,26,.95) 0%, rgba(7,20,26,.78) 38%, rgba(7,20,26,.30) 72%, rgba(7,20,26,.55) 100%),
-    linear-gradient(to bottom, rgba(7,20,26,.72) 0%, rgba(7,20,26,0) 26%, rgba(7,20,26,.10) 55%, rgba(7,20,26,.88) 100%);
+    /* Cama escura só onde a tipografia assenta. Sem ela, um casco branco
+       ou água clara por baixo do título deitavam o contraste abaixo. */
+    radial-gradient(92% 72% at 20% 50%, rgba(7,20,26,.78) 0%, rgba(7,20,26,.56) 48%, rgba(7,20,26,.10) 86%, rgba(7,20,26,0) 100%),
+    linear-gradient(101deg, rgba(7,20,26,.86) 0%, rgba(7,20,26,.50) 34%, rgba(7,20,26,.10) 68%, rgba(7,20,26,.28) 100%),
+    linear-gradient(to bottom, rgba(7,20,26,.60) 0%, rgba(7,20,26,0) 24%, rgba(7,20,26,0) 50%, rgba(7,20,26,.86) 100%);
 }
-
-/* Assinatura: a linha traçada sobre o Atlântico */
-.plot { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
-.plot__grid { stroke: var(--salt); stroke-width: .5; opacity: .10; fill: none; }
-.plot__ghost {
-  fill: none; stroke: var(--salt); stroke-width: 1; opacity: .18;
-  stroke-dasharray: 1 7; stroke-linecap: round;
-}
-.plot__line {
-  fill: none; stroke: var(--verdigris); stroke-width: 1.75; stroke-linecap: round;
-  stroke-dasharray: var(--len, 2000); stroke-dashoffset: var(--len, 2000);
-  filter: drop-shadow(0 0 12px rgba(111,174,154,.35));
-  animation: plot-draw 2.6s var(--ease) .45s forwards;
-}
-@keyframes plot-draw { to { stroke-dashoffset: 0; } }
-
-.plot__node {
-  fill: var(--abyss); stroke: var(--verdigris); stroke-width: 1.75;
-  opacity: 0; transform-box: fill-box; transform-origin: center;
-  animation: plot-pop .7s var(--ease) forwards;
-  transition: fill .4s var(--ease), r .4s var(--ease);
-}
-.plot__node[data-wp="0"] { animation-delay: .9s; }
-.plot__node[data-wp="1"] { animation-delay: 1.6s; }
-.plot__node[data-wp="2"] { animation-delay: 2.2s; }
-.plot__node[data-wp="3"] { animation-delay: 2.9s; }
-@keyframes plot-pop { from { opacity: 0; scale: .3; } to { opacity: 1; scale: 1; } }
-.plot__node.is-active { fill: var(--verdigris); r: 9; }
 
 .hero__inner {
   position: relative; align-self: center;
@@ -321,7 +332,9 @@ body[data-register="dark"]  .rail { --mast-fg: var(--salt); }
   font-size: var(--t-hero); line-height: .98; letter-spacing: -.028em;
   max-width: 15ch;
 }
-.hero__title em { font-style: italic; color: var(--verdigris); }
+/* O itálico distingue-se pela forma, não pela cor: sobre fotografia
+   qualquer acento colorido acaba por cair num sítio claro e perder-se. */
+.hero__title em { font-style: italic; }
 
 .hero__lede {
   margin: clamp(1.5rem, 3vw, 2.2rem) 0 0;
@@ -338,9 +351,24 @@ body[data-register="dark"]  .rail { --mast-fg: var(--salt); }
 }
 .readout__label {
   margin: 0 0 .8rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   font-family: var(--mono); font-size: .64rem; letter-spacing: .2em;
   text-transform: uppercase; color: var(--slate);
 }
+
+/* Indicadores da sequência: quatro traços, como escala de instrumento */
+.readout__dots { display: inline-flex; gap: .45rem; flex: none; }
+.readout__dot {
+  width: 26px; height: 16px; padding: 0; border: 0; background: none;
+  display: grid; align-items: center; cursor: pointer;
+}
+.readout__dot::before {
+  content: ""; display: block; height: 2px;
+  background: rgba(240,238,232,.26);
+  transition: background-color .5s var(--ease);
+}
+.readout__dot:hover::before { background: rgba(240,238,232,.55); }
+.readout__dot.is-on::before { background: var(--verdigris); }
 .readout__body {
   display: flex; align-items: center; gap: 1rem;
   border-top: 1px solid rgba(240,238,232,.16);
@@ -516,6 +544,7 @@ body[data-register="dark"]  .rail { --mast-fg: var(--salt); }
 
 /* ── Formulário ─────────────────────────────────────────── */
 .form {
+  position: relative;
   display: grid; gap: 1.35rem 1.25rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   background: rgba(14,31,39,.72);
@@ -589,12 +618,16 @@ body[data-register="dark"]  .rail { --mast-fg: var(--salt); }
 .field--check .field__err { flex: 1 0 100%; }
 
 .form__submit { grid-column: 1 / -1; justify-self: start; margin-top: .35rem; }
+/* Isco para robôs: fora do ecrã, mas não display:none — há robôs que
+   ignoram campos escondidos por completo e este apanha-os na mesma. */
+.hpot { position: absolute; left: -9999px; top: 0; width: 1px; height: 1px; overflow: hidden; }
+
 .form__status {
   grid-column: 1 / -1; margin: 0;
   font-family: var(--mono); font-size: .74rem; letter-spacing: .06em;
-  color: var(--verdigris); min-height: 1.2em;
+  line-height: 1.5; color: var(--verdigris); min-height: 1.2em;
 }
-.form.is-sent .form__status { color: var(--verdigris); }
+.form__status.is-error { color: #e2a184; }
 
 /* ── Rodapé ─────────────────────────────────────────────── */
 .foot {
@@ -603,7 +636,11 @@ body[data-register="dark"]  .rail { --mast-fg: var(--salt); }
   border-top: 1px solid rgba(240,238,232,.1);
 }
 .foot__wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem 2.5rem; }
-.foot__mark { margin: 0; font-family: var(--display); font-size: 1.6rem; color: var(--salt); }
+.foot__mark {
+  margin: 0; color: var(--salt);
+  font-family: var(--display); font-size: 1.05rem;
+  text-transform: uppercase; letter-spacing: .3em; text-indent: .3em;
+}
 .foot__line { margin: 0; flex: 1 1 18rem; font-size: .88rem; }
 .foot__legal {
   margin: 0; display: flex; flex-wrap: wrap; gap: 1.25rem;
@@ -641,17 +678,9 @@ body[data-register="dark"]  .rail { --mast-fg: var(--salt); }
 }
 
 @media (max-width: 960px) {
-  /* Sem largura para o painel de carta, a linha passa a ser só atmosfera */
-  .plot { opacity: .45; }
-  .plot__grid { display: none; }
-  .plot__node { pointer-events: none; }
-
-  /* Num ecrã estreito o corte caía abaixo do horizonte, só água escura */
-  .hero__media img { object-position: center 38%; }
-
-  /* ...e o degradê lateral tapava o mar inteiro */
-  .hero__media::after {
-    /* Uma janela de luz no alto, e um véu radial só por baixo do texto */
+  /* Num ecrã estreito o degradê lateral tapava a imagem inteira.
+     Uma janela de luz no alto, e um véu radial só por baixo do texto. */
+  .hero__stage::after {
     background:
       radial-gradient(135% 52% at 38% 54%, rgba(7,20,26,.80) 0%, rgba(7,20,26,.52) 58%, rgba(7,20,26,0) 100%),
       linear-gradient(to bottom,
@@ -694,14 +723,13 @@ body[data-register="dark"]  .rail { --mast-fg: var(--salt); }
     animation-iteration-count: 1 !important;
     transition-duration: .001ms !important;
   }
-  .plot__line { stroke-dashoffset: 0; }
-  .plot__node { opacity: 1; }
+  .hero__slide.is-on img { animation: none; }
   .reveal { opacity: 1; transform: none; }
   .svc__card:hover .svc__fig img { transform: none; }
 }
 
 /* ── Impressão ──────────────────────────────────────────── */
 @media print {
-  .masthead, .rail, .drawer, .plot, .hero__media, .contact__media, .form { display: none; }
+  .masthead, .rail, .drawer, .hero__stage, .contact__media, .form { display: none; }
   body { background: #fff; color: #000; }
 }

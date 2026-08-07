@@ -1,6 +1,7 @@
 /* Almovya — comportamento da página.
    Sem dependências. Tudo degrada com elegância se o JS falhar:
-   o conteúdo em português já está no HTML. */
+   o conteúdo em português já está no HTML e o primeiro plano do herói
+   está marcado como visível. */
 
 (function () {
   "use strict";
@@ -10,101 +11,81 @@
   var $  = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-  /* ── Língua ─────────────────────────────────────────── */
   var lang = "pt";
 
-  function pickInitialLang() {
-    var saved = null;
-    try { saved = localStorage.getItem("almovya:lang"); } catch (e) { /* modo privado */ }
-    if (saved === "pt" || saved === "en") return saved;
-    var nav = (navigator.language || "pt").toLowerCase();
-    return nav.indexOf("pt") === 0 ? "pt" : "en";
-  }
-
-  function applyLang(next) {
-    var d = DICT[next];
-    if (!d) return;
-    lang = next;
-
-    $$("[data-i18n]").forEach(function (el) {
-      var v = d[el.getAttribute("data-i18n")];
-      if (typeof v === "string") el.textContent = v;
-    });
-
-    document.documentElement.lang = next;
-    document.title = d._meta.title;
-    var desc = $('meta[name="description"]');
-    if (desc) desc.setAttribute("content", d._meta.desc);
-
-    $$(".lang__btn").forEach(function (b) {
-      var on = b.getAttribute("data-lang") === next;
-      b.classList.toggle("is-on", on);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-
-    if (burger) {
-      var open = burger.getAttribute("aria-expanded") === "true";
-      burger.setAttribute("aria-label", open ? d._aria.menuClose : d._aria.menuOpen);
-    }
-
-    paintWaypoint(wpIndex);
-    clearFormErrors();
-
-    try { localStorage.setItem("almovya:lang", next); } catch (e) { /* ignorar */ }
-  }
-
-  $$(".lang__btn").forEach(function (b) {
-    b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); });
-  });
-
-  /* ── Herói: a linha de rumo e a leitura ─────────────── */
-  var line     = $("#plotLine");
-  var nodes    = $$(".plot__node");
+  /* ── Herói: a sequência de planos e a leitura ───────── */
+  var slides   = $$(".hero__slide");
+  var dotsWrap = $("#heroDots");
   var wpCoord  = $("#wpCoord");
   var wpPlace  = $("#wpPlace");
   var wpNote   = $("#wpNote");
   var wpIndex  = 0;
-  var wpTimer  = null;
   var wpHold   = 0;
 
-  if (line && line.getTotalLength) {
-    var len = Math.ceil(line.getTotalLength());
-    line.style.setProperty("--len", len);
+  function waypoints() { return DICT[lang]._wp; }
+
+  function buildDots() {
+    if (!dotsWrap || dotsWrap.children.length) return;
+    waypoints().forEach(function (_, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "readout__dot";
+      b.setAttribute("data-dot", i);
+      dotsWrap.appendChild(b);
+    });
+    dotsWrap.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest(".readout__dot") : null;
+      if (!b) return;
+      holdCycle();
+      paintWaypoint(parseInt(b.getAttribute("data-dot"), 10));
+    });
+  }
+
+  function labelDots() {
+    if (!dotsWrap) return;
+    var list = waypoints();
+    $$(".readout__dot", dotsWrap).forEach(function (d, i) {
+      if (list[i]) d.setAttribute("aria-label", list[i].place);
+    });
   }
 
   function paintWaypoint(i) {
-    var list = DICT[lang]._wp;
+    var list = waypoints();
     if (!list || !list[i]) return;
     wpIndex = i;
+
     if (wpCoord) wpCoord.textContent = list[i].coord;
     if (wpPlace) wpPlace.textContent = list[i].place;
     if (wpNote)  wpNote.textContent  = list[i].note;
-    nodes.forEach(function (n, k) { n.classList.toggle("is-active", k === i); });
+
+    slides.forEach(function (s, k) { s.classList.toggle("is-on", k === i); });
+
+    if (dotsWrap) $$(".readout__dot", dotsWrap).forEach(function (d, k) {
+      d.classList.toggle("is-on", k === i);
+      if (k === i) d.setAttribute("aria-current", "true");
+      else d.removeAttribute("aria-current");
+    });
   }
 
   function stepWaypoint(delta) {
-    var n = DICT[lang]._wp.length;
+    var n = waypoints().length;
     paintWaypoint(((wpIndex + delta) % n + n) % n);
   }
 
-  function holdCycle() { wpHold = Date.now() + 12000; }
+  /* Depois de o visitante mexer, a sequência espera antes de retomar */
+  function holdCycle() { wpHold = Date.now() + 15000; }
 
   if (!reduced) {
-    wpTimer = setInterval(function () {
+    setInterval(function () {
       if (document.hidden || Date.now() < wpHold) return;
+      if (window.scrollY > window.innerHeight) return;   /* herói fora de vista */
       stepWaypoint(1);
-    }, 4500);
+    }, 6500);
   }
 
   var prevBtn = $("#wpPrev"), nextBtn = $("#wpNext");
   if (prevBtn) prevBtn.addEventListener("click", function () { holdCycle(); stepWaypoint(-1); });
   if (nextBtn) nextBtn.addEventListener("click", function () { holdCycle(); stepWaypoint(1); });
-
-  nodes.forEach(function (n, k) {
-    n.style.cursor = "pointer";
-    n.addEventListener("mouseenter", function () { holdCycle(); paintWaypoint(k); });
-    n.addEventListener("click",      function () { holdCycle(); paintWaypoint(k); });
-  });
 
   /* ── Gaveta (mobile) ────────────────────────────────── */
   var burger = $("#burger");
@@ -134,6 +115,51 @@
     if (e.key === "Escape" && burger && burger.getAttribute("aria-expanded") === "true") {
       setDrawer(false); burger.focus();
     }
+  });
+
+  /* ── Língua ─────────────────────────────────────────── */
+  function pickInitialLang() {
+    /* Português por omissão. A escolha do visitante manda sobre isso. */
+    var saved = null;
+    try { saved = localStorage.getItem("almovya:lang"); } catch (e) { /* modo privado */ }
+    return (saved === "pt" || saved === "en") ? saved : "pt";
+  }
+
+  function applyLang(next) {
+    var d = DICT[next];
+    if (!d) return;
+    lang = next;
+
+    $$("[data-i18n]").forEach(function (el) {
+      var v = d[el.getAttribute("data-i18n")];
+      if (typeof v === "string") el.textContent = v;
+    });
+
+    document.documentElement.lang = next;
+    document.title = d._meta.title;
+    var desc = $('meta[name="description"]');
+    if (desc) desc.setAttribute("content", d._meta.desc);
+
+    $$(".lang__btn").forEach(function (b) {
+      var on = b.getAttribute("data-lang") === next;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+
+    if (burger) {
+      var open = burger.getAttribute("aria-expanded") === "true";
+      burger.setAttribute("aria-label", open ? d._aria.menuClose : d._aria.menuOpen);
+    }
+
+    labelDots();
+    paintWaypoint(wpIndex);
+    clearFormErrors();
+
+    try { localStorage.setItem("almovya:lang", next); } catch (e) { /* ignorar */ }
+  }
+
+  $$(".lang__btn").forEach(function (b) {
+    b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); });
   });
 
   /* ── Rail, registo de cor e estado do masthead ──────── */
@@ -208,6 +234,11 @@
   }
 
   /* ── Formulário ─────────────────────────────────────── */
+  /* Os pedidos são entregues pelo FormSubmit, que os reencaminha por email.
+     Depois de activar a conta, trocar o endereço por um alias anónimo do
+     FormSubmit para deixar de o expor no código-fonte. */
+  var FORM_ENDPOINT = "https://formsubmit.co/ajax/rmbsps2@gmail.com";
+
   var form   = $("#form");
   var status = $("#formStatus");
 
@@ -244,18 +275,52 @@
         return;
       }
 
-      /* Sem backend ligado: simulamos o envio e damos retorno claro.
-         Substituir por um fetch() para o endpoint real. */
       var btn = $(".form__submit", form);
       status.textContent = err.sending;
+      status.classList.remove("is-error");
       if (btn) btn.disabled = true;
 
-      setTimeout(function () {
-        form.reset();
-        form.classList.add("is-sent");
-        status.textContent = err.sent;
+      var when = $("#f-when");
+      var payload = {
+        _subject: "Almovya — novo pedido de contacto",
+        _template: "table",
+        _captcha: "false",
+        _honey: ($("#f-hpot") || {}).value || "",
+        Nome: name.value.trim(),
+        Email: mail.value.trim(),
+        Telefone: ($("#f-tel").value || "").trim() || "—",
+        Quando: when.options[when.selectedIndex].textContent,
+        Mensagem: msg.value.trim(),
+        Lingua: lang
+      };
+
+      function done(ok) {
         if (btn) btn.disabled = false;
-      }, 700);
+        if (ok) {
+          form.reset();
+          form.classList.add("is-sent");
+          status.textContent = err.sent;
+        } else {
+          status.textContent = err.failed;
+          status.classList.add("is-error");
+        }
+      }
+
+      fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; })
+            .then(function (j) { return { ok: r.ok, body: j }; });
+        })
+        .then(function (res) {
+          /* O FormSubmit devolve success como texto, não como booleano */
+          var ok = res.ok && String(res.body.success) !== "false";
+          done(ok);
+        })
+        .catch(function () { done(false); });
     });
 
     $$("input, textarea, select", form).forEach(function (el) {
@@ -270,6 +335,7 @@
   }
 
   /* ── Arranque ───────────────────────────────────────── */
+  buildDots();
   applyLang(pickInitialLang());
   paintWaypoint(0);
   onScroll();
