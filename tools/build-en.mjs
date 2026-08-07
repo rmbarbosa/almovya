@@ -128,7 +128,7 @@ const grafoEn = {
       url: "https://almovya.com/en/",
       image: "https://almovya.com/assets/img/og-cover.jpg",
       description:
-        "Bespoke private travel planning and brokering of aircraft, vessels and residences. No catalogue, no packages.",
+        "Bespoke private travel planning and brokering: flights, stays and hotels, vessels, residences, ground transfers and private events. No catalogue, no packages.",
       slogan: "We don't sell destinations. We plot the course.",
       email: "reservas@almovya.com",
       telephone: "+351227848579",
@@ -152,9 +152,9 @@ const grafoEn = {
         "@type": "OfferCatalog",
         name: "Services",
         itemListElement: [
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Bespoke travel planning", description: "An itinerary designed from scratch, day by day, with alternatives and an open budget." } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Private aviation, yacht and residence brokering", description: "Negotiation on the client's behalf, with operator vetting, contract review and insurance confirmed in writing." } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Access and on-the-ground concierge", description: "Tables with no public availability, after-hours visits, guides and specialists, security and discretion." } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Bespoke travel planning", description: "An itinerary designed from scratch, day by day, with stays chosen one by one, alternatives for bad weather and an open budget." } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Aviation, vessel, hotel and residence brokering", description: "Negotiation on the client's behalf of private flights, yachts, hotels and suites, residences and ground transfers, with operator vetting, contract review and insurance confirmed in writing." } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Access, private events and on-the-ground concierge", description: "Tables with no public availability, private event planning, after-hours visits, guides and specialists, security and discretion." } },
         ],
       },
     },

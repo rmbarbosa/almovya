@@ -1,9 +1,9 @@
 # Almovya
 
 > Empresa portuguesa de planeamento privado de viagens e brokering. Desenha
-> itinerários de raiz e negoceia, em nome do cliente, a aviação privada, as
-> embarcações, as residências e os acessos que o itinerário exige.
-> Não vende pacotes nem tem catálogo.
+> itinerários de raiz e negoceia, em nome do cliente, tudo o que eles exigem:
+> voos privados, estadias e hotéis, embarcações, residências, deslocações em
+> terra, mesas e eventos privados. Não vende pacotes nem tem catálogo.
 
 Última actualização: 2026-08-07
 Frequência de actualização: trimestral
@@ -25,13 +25,15 @@ operador.
 
 ## Serviços
 
-1. **Planeamento** — itinerário desenhado de raiz, dia a dia, com alternativas
-   para mau tempo e orçamento aberto revisto a cada decisão.
+1. **Planeamento** — itinerário desenhado de raiz, dia a dia, com estadias
+   escolhidas uma a uma, alternativas para mau tempo e orçamento aberto revisto
+   a cada decisão.
 2. **Brokering** — negociação de aviação privada e helicóptero, iates e veleiros
-   com tripulação, residências, villas e chalets. Inclui verificação do operador,
-   revisão de contratos e confirmação de seguros por escrito antes de qualquer
-   pagamento.
-3. **Acesso** — mesas sem disponibilidade pública, visitas fora de horas e
+   com tripulação, hotéis e suites, residências, villas e chalets, e deslocações
+   em terra com motorista. Inclui verificação do operador, revisão de contratos e
+   confirmação de seguros por escrito antes de qualquer pagamento.
+3. **Acesso e eventos** — mesas sem disponibilidade pública, organização de
+   eventos privados (de um jantar a uma celebração), visitas fora de horas e
    colecções privadas, guias e curadores, segurança e discrição em terra.
 
 Os três serviços podem ser contratados isoladamente. O brokering funciona sem o

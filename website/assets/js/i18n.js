@@ -8,7 +8,7 @@ window.ALMOVYA_I18N = {
   pt: {
     _meta: {
       title: "Almovya — Planeamento privado de viagens e brokering",
-      desc: "A Almovya desenha cada viagem de raiz e negoceia o que ela exige: aeronave, embarcação, residência, mesa, acesso. Sem catálogo, sem pacotes."
+      desc: "Planeamento privado de viagens à medida: voos, estadias, hotéis, deslocações e eventos privados. Sem catálogo nem pacotes — desenhamos o percurso e negociamos tudo."
     },
     _wp: [
       { coord: "38°43′N 9°08′W", place: "Cascais",   note: "06:40 · descolagem. Tripulação briefada às 05:15." },
@@ -68,7 +68,7 @@ window.ALMOVYA_I18N = {
     "hero.title1":  "Não vendemos destinos.",
     "hero.title2":  "Traçamos ",
     "hero.title3":  "o percurso",
-    "hero.lede":    "A Almovya desenha cada viagem de raiz. Sem catálogo, sem pacotes — o plano que faz sentido para si, e a negociação de tudo o que ele exige: aeronave, embarcação, residência, mesa, acesso.",
+    "hero.lede":    "A Almovya desenha cada viagem de raiz. Sem catálogo, sem pacotes — o plano que faz sentido para si, e a negociação de tudo o que ele exige: voo, estadia, deslocação em terra, mesa reservada, evento privado.",
 
     "readout.label": "Percurso 0417 · Atlântico–Mediterrâneo",
 
@@ -90,16 +90,19 @@ window.ALMOVYA_I18N = {
     "svc.1claim": "Desenhamos o itinerário.",
     "svc.1a": "Leitura do que quer — e do que não quer",
     "svc.1b": "Roteiro dia a dia, com alternativas para mau tempo",
-    "svc.1c": "Orçamento aberto, revisto a cada decisão",
+    "svc.1c": "Estadias escolhidas uma a uma, não por categoria",
+    "svc.1d": "Orçamento aberto, revisto a cada decisão",
     "svc.2name":  "Brokering",
     "svc.2claim": "Negociamos em seu nome.",
     "svc.2a": "Aviação privada e helicóptero",
     "svc.2b": "Iates e veleiros com tripulação",
-    "svc.2c": "Residências, villas e chalets",
+    "svc.2c": "Hotéis, suites e residências privadas",
+    "svc.2e": "Deslocações em terra, com motorista",
     "svc.2d": "Contratos, seguros e verificação do operador",
     "svc.3name":  "Acesso",
     "svc.3claim": "Abrimos as portas certas.",
     "svc.3a": "Mesas sem disponibilidade pública",
+    "svc.3e": "Eventos privados, do jantar à celebração",
     "svc.3b": "Visitas fora de horas e colecções privadas",
     "svc.3c": "Guias, curadores e especialistas",
     "svc.3d": "Segurança e discrição em terra",
@@ -222,7 +225,7 @@ window.ALMOVYA_I18N = {
     "hero.title1":  "We don't sell destinations.",
     "hero.title2":  "We plot ",
     "hero.title3":  "the course",
-    "hero.lede":    "Almovya designs each journey from scratch. No catalogue, no packages — the plan that makes sense for you, and the negotiation of everything it requires: aircraft, vessel, residence, table, access.",
+    "hero.lede":    "Almovya designs each journey from scratch. No catalogue, no packages — the plan that makes sense for you, and the negotiation of everything it requires: the flight, the stay, the transfers, the table, the private event.",
 
     "readout.label": "Route 0417 · Atlantic–Mediterranean",
 
@@ -244,16 +247,19 @@ window.ALMOVYA_I18N = {
     "svc.1claim": "We design the itinerary.",
     "svc.1a": "A reading of what you want — and what you don't",
     "svc.1b": "Day-by-day routing, with alternatives for bad weather",
-    "svc.1c": "An open budget, revised at every decision",
+    "svc.1c": "Stays chosen one by one, not by star rating",
+    "svc.1d": "An open budget, revised at every decision",
     "svc.2name":  "Brokering",
     "svc.2claim": "We negotiate on your behalf.",
     "svc.2a": "Private aviation and helicopter",
     "svc.2b": "Crewed yachts and sailing vessels",
-    "svc.2c": "Residences, villas and chalets",
+    "svc.2c": "Hotels, suites and private residences",
+    "svc.2e": "Ground transfers, with a driver",
     "svc.2d": "Contracts, insurance and operator vetting",
     "svc.3name":  "Access",
     "svc.3claim": "We open the right doors.",
     "svc.3a": "Tables with no public availability",
+    "svc.3e": "Private events, from a dinner to a celebration",
     "svc.3b": "After-hours visits and private collections",
     "svc.3c": "Guides, curators and specialists",
     "svc.3d": "Security and discretion on the ground",
