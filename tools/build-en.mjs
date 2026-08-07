@@ -159,6 +159,18 @@ const grafoEn = {
       },
     },
     {
+      "@type": "WebPage",
+      "@id": "https://almovya.com/en/#page",
+      url: "https://almovya.com/en/",
+      name: en._meta.title,
+      inLanguage: "en",
+      isPartOf: { "@id": "https://almovya.com/en/#site" },
+      about: { "@id": "https://almovya.com/#organizacao" },
+      datePublished: "2026-08-07",
+      dateModified: "2026-08-07",
+      primaryImageOfPage: { "@type": "ImageObject", url: "https://almovya.com/assets/img/og-cover.jpg", width: 1200, height: 630 },
+    },
+    {
       "@type": "WebSite",
       "@id": "https://almovya.com/en/#site",
       url: "https://almovya.com/en/",

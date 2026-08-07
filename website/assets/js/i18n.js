@@ -7,7 +7,7 @@ window.ALMOVYA_I18N = {
   /* ── Português ──────────────────────────────────────── */
   pt: {
     _meta: {
-      title: "Almovya — Planeamento privado de viagens e brokering",
+      title: "Planeamento privado de viagens e brokering — Almovya",
       desc: "Planeamento privado de viagens à medida: voos, estadias, hotéis, deslocações e eventos privados. Sem catálogo nem pacotes — desenhamos o percurso e negociamos tudo."
     },
     _wp: [
@@ -164,7 +164,7 @@ window.ALMOVYA_I18N = {
   /* ── English ────────────────────────────────────────── */
   en: {
     _meta: {
-      title: "Almovya — Private travel planning and brokering",
+      title: "Private travel planning and brokering — Almovya",
       desc: "Bespoke private travel planning and brokering of aircraft, yachts and residences. No catalogue, no packages: we design the route, then negotiate what it takes."
     },
     _wp: [

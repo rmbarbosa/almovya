@@ -147,7 +147,8 @@ precisa uma faixa de consentimento.
   ClaudeBot, PerplexityBot, OAI-SearchBot, Google-Extended, Applebot).
 - `sitemap.xml` — as duas páginas, declaradas como alternativas uma da outra.
   **O `<lastmod>` é manual**: actualizar quando o conteúdo mudar de facto. Datas
-  novas a cada publicação são um sinal de frescura falso.
+  novas a cada publicação são um sinal de frescura falso. O mesmo vale para o
+  `dateModified` do nó `WebPage` no JSON-LD (em `index.html` e no gerador).
 - `llms.txt` — resumo legível por máquinas, com pares pergunta-resposta que
   espelham como as pessoas perguntam a um assistente. Rever trimestralmente.
 - **Dados estruturados** — `@graph` com `TravelAgency` (morada, coordenadas,
