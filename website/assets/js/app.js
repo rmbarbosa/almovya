@@ -14,7 +14,6 @@
   var lang = "pt";
 
   /* ── Herói: a sequência de planos e a leitura ───────── */
-  var slides   = $$(".hero__slide");
   var dotsWrap = $("#heroDots");
   var wpCoord  = $("#wpCoord");
   var wpPlace  = $("#wpPlace");
@@ -58,8 +57,6 @@
     if (wpPlace) wpPlace.textContent = list[i].place;
     if (wpNote)  wpNote.textContent  = list[i].note;
 
-    slides.forEach(function (s, k) { s.classList.toggle("is-on", k === i); });
-
     if (dotsWrap) $$(".readout__dot", dotsWrap).forEach(function (d, k) {
       d.classList.toggle("is-on", k === i);
       if (k === i) d.setAttribute("aria-current", "true");
@@ -86,6 +83,64 @@
   var prevBtn = $("#wpPrev"), nextBtn = $("#wpNext");
   if (prevBtn) prevBtn.addEventListener("click", function () { holdCycle(); stepWaypoint(-1); });
   if (nextBtn) nextBtn.addEventListener("click", function () { holdCycle(); stepWaypoint(1); });
+
+  /* ── Fundo em vídeo ─────────────────────────────────── */
+  /* Regra: a página tem de estar bonita antes de o vídeo chegar. O poster
+     entra no HTML e é ele que conta para o LCP; o vídeo só começa a
+     descarregar depois do load, e não descarrega de todo se o visitante
+     pediu menos movimento, activou poupança de dados ou está numa ligação
+     lenta. Falhar aqui deixa o poster — que já é bonito. */
+  function podeCarregarVideo() {
+    if (reduced) return false;
+    var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (c) {
+      if (c.saveData) return false;
+      if (/(^|-)2g$/.test(c.effectiveType || "")) return false;
+    }
+    return true;
+  }
+
+  var video = $("#heroVideo");
+
+  function carregarVideo() {
+    if (!video || !podeCarregarVideo()) return;
+
+    var pequeno = window.matchMedia("(max-width: 1000px)").matches;
+    var base = "/assets/video/mar-" + (pequeno ? "960" : "1440");
+
+    [["video/webm", base + ".webm"], ["video/mp4", base + ".mp4"]].forEach(function (par) {
+      var f = document.createElement("source");
+      f.type = par[0];
+      f.src = par[1];
+      video.appendChild(f);
+    });
+
+    video.addEventListener("canplay", function () { video.classList.add("is-on"); }, { once: true });
+    video.load();
+
+    var p = video.play();
+    /* Se o browser recusar o arranque automático, fica o poster e ninguém repara */
+    if (p && p.catch) p.catch(function () {});
+  }
+
+  /* Não vale a pena gastar bateria a descodificar vídeo fora de vista */
+  if (video && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (!video.src && !video.children.length) return;
+        if (e.isIntersecting) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+        else video.pause();
+      });
+    }, { threshold: 0.05 }).observe(video);
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (!video || !video.children.length) return;
+    if (document.hidden) video.pause();
+    else { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+  });
+
+  if (document.readyState === "complete") carregarVideo();
+  else window.addEventListener("load", carregarVideo);
 
   /* ── Gaveta (mobile) ────────────────────────────────── */
   var burger = $("#burger");

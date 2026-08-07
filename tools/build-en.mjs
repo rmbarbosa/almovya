@@ -47,14 +47,8 @@ for (const chave of Object.keys(en)) {
 /* 2. Atributos que o leitor de ecrã e os motores de busca lêem: alt e
       aria-label. Ficariam em português se só se traduzisse o texto visível. */
 const ATRIBUTOS = {
-  "Falésias a cair sobre o mar, ao largo da costa.":
-    "Cliffs falling into the sea along the coast.",
-  "Água azul-turquesa sobre formações rochosas submersas.":
-    "Turquoise water over submerged rock formations.",
-  "Um iate visto de cima, fundeado em água azul-escura.":
-    "A yacht seen from above, at anchor in deep blue water.",
-  "Enseada de água turquesa com praia de areia branca e veleiros fundeados.":
-    "A turquoise cove with a white sand beach and sailing yachts at anchor.",
+  "Ilhéu rochoso rodeado de mar azul profundo, visto de cima.":
+    "A rocky islet ringed by deep blue sea, seen from above.",
   "Lago imóvel ao crepúsculo, com a montanha reflectida na água.":
     "A still lake at dusk, the mountain mirrored in the water.",
   "Aeronave privada iluminada em pista, à noite.":
@@ -98,7 +92,7 @@ const substituicoes = [
   ],
   [
     /(<meta property="og:image:alt" content=")[^"]*(">)/,
-    "$1Cliffs falling into the Mediterranean at dawn.$2",
+    "$1A rocky islet ringed by deep blue Mediterranean sea.$2",
   ],
   [
     /<link rel="canonical" href="[^"]*">/,

@@ -52,11 +52,30 @@ noite (herói e princípio) → dia mineral (o que fazemos, como trabalhamos) �
 - **Wordmark** — só o nome, em maiúsculas com muito espaçamento. Sem brasão: houve
   um glifo de círculo com linha e pontos, e era o mesmo gráfico que o herói tinha,
   em miniatura. Saiu com ele.
-- **Assinatura** — o percurso *mostrado*: quatro planos no herói que mudam em
-  sequência, com a coordenada, a hora e o facto a acompanhar cada um. Era antes uma
-  linha de rumo desenhada em SVG; a fotografia diz o mesmo com mais classe.
+- **Assinatura** — o mar em movimento: um ciclo de 12 s em fundo, com o registo
+  do percurso — coordenada, hora e facto — a correr por cima. Passou por uma
+  linha de rumo em SVG e por uma sequência de quatro fotografias antes de
+  chegar aqui.
 - **Estrutura** — o processo é marcado em contagem decrescente real (T–90 … T–0),
   não em `01 / 02 / 03`. A ordem transporta informação verdadeira.
+
+## O vídeo de fundo
+
+A regra é **a página tem de estar bonita antes de o vídeo chegar**. O poster
+está no HTML e é ele que conta para o LCP (124 ms em ensaio); o vídeo só começa
+a descarregar depois do evento `load` e funde-se por cima quando puder tocar.
+
+Não descarrega de todo se o visitante pediu movimento reduzido, activou
+poupança de dados ou está em 2G — nesses casos fica o poster, que já é bonito.
+Pausa quando o herói sai de vista ou o separador fica escondido.
+
+| Ecrã | Ficheiro | Peso |
+|---|---|---|
+| ≥ 1001 px | `mar-1440.webm` / `.mp4` | 2,9 MB / 3,4 MB |
+| ≤ 1000 px | `mar-960.webm` / `.mp4` | 950 KB / 1,2 MB |
+
+As receitas de `ffmpeg` — incluindo como se faz o ciclo contínuo — estão em
+`website/CREDITS.md`.
 
 ## Duas línguas, dois URLs
 

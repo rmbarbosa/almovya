@@ -287,42 +287,36 @@ body[data-register="dark"]  .rail { --mast-fg: var(--salt); }
   overflow: hidden;
 }
 
-/* Assinatura: o percurso mostrado em quatro planos, um de cada vez */
+/* Assinatura: o mar em movimento. O poster aparece de imediato e o vídeo
+   funde-se por cima quando estiver pronto — nunca ao contrário, para o
+   primeiro fotograma não custar tempo a ninguém. */
 .hero__stage { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 
-.hero__slide {
-  position: absolute; inset: 0; margin: 0;
-  opacity: 0; transition: opacity 1.6s var(--ease);
+.hero__poster, .hero__video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center 42%;
 }
-.hero__slide.is-on { opacity: 1; }
-
-.hero__slide img {
-  width: 100%; height: 100%; object-fit: cover;
-  object-position: center 45%;
-  filter: saturate(1.04) contrast(1.02);
+.hero__poster img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 42%;
 }
 
-/* Em ecrã largo, o motivo de cada plano puxa-se para a direita,
-   longe da coluna de tipografia */
-@media (min-width: 961px) {
-  .hero__slide[data-slide="0"] img { object-position: 55% 55%; }
-  .hero__slide[data-slide="1"] img { object-position: 50% 50%; }
-  .hero__slide[data-slide="2"] img { object-position: 64% 50%; }
-  .hero__slide[data-slide="3"] img { object-position: 58% 72%; }
+.hero__video {
+  opacity: 0;
+  filter: saturate(1.06) contrast(1.02);
+  transition: opacity 1.4s var(--ease);
+  pointer-events: none;
 }
-
-/* Uma deriva muito lenta, só no plano activo, que acaba parada */
-.hero__slide.is-on img { animation: hero-drift 13s var(--ease) forwards; }
-@keyframes hero-drift { from { transform: scale(1.055); } to { transform: scale(1); } }
+.hero__video.is-on { opacity: 1; }
 
 .hero__stage::after {
   content: ""; position: absolute; inset: 0;
   background:
     /* Cama escura só onde a tipografia assenta. Sem ela, um casco branco
        ou água clara por baixo do título deitavam o contraste abaixo. */
-    radial-gradient(92% 72% at 20% 50%, rgba(7,20,26,.78) 0%, rgba(7,20,26,.56) 48%, rgba(7,20,26,.10) 86%, rgba(7,20,26,0) 100%),
-    linear-gradient(101deg, rgba(7,20,26,.86) 0%, rgba(7,20,26,.50) 34%, rgba(7,20,26,.10) 68%, rgba(7,20,26,.28) 100%),
-    linear-gradient(to bottom, rgba(7,20,26,.60) 0%, rgba(7,20,26,0) 24%, rgba(7,20,26,0) 50%, rgba(7,20,26,.86) 100%);
+    radial-gradient(88% 70% at 18% 50%, rgba(7,20,26,.66) 0%, rgba(7,20,26,.44) 48%, rgba(7,20,26,.06) 86%, rgba(7,20,26,0) 100%),
+    linear-gradient(101deg, rgba(7,20,26,.76) 0%, rgba(7,20,26,.38) 34%, rgba(7,20,26,.04) 68%, rgba(7,20,26,.18) 100%),
+    linear-gradient(to bottom, rgba(7,20,26,.52) 0%, rgba(7,20,26,0) 24%, rgba(7,20,26,0) 52%, rgba(7,20,26,.84) 100%);
 }
 
 .hero__inner {
@@ -752,7 +746,7 @@ body[data-register="dark"]  .rail { --mast-fg: var(--salt); }
     animation-iteration-count: 1 !important;
     transition-duration: .001ms !important;
   }
-  .hero__slide.is-on img { animation: none; }
+  .hero__video { display: none; }
   .reveal { opacity: 1; transform: none; }
   .svc__card:hover .svc__fig img { transform: none; }
 }
