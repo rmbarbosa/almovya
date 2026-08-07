@@ -762,3 +762,87 @@ body[data-register="dark"]  .rail { --mast-fg: var(--salt); }
   .masthead, .rail, .drawer, .hero__stage, .contact__media, .form { display: none; }
   body { background: #fff; color: #000; }
 }
+
+/* ── Páginas de documento (termos, privacidade) ─────────── */
+.doc { background: var(--limestone); color: var(--ink); min-height: 100vh; }
+
+.docbar {
+  position: sticky; top: 0; z-index: 90;
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: 1.1rem var(--gut);
+  background: rgba(227,228,223,.92);
+  backdrop-filter: saturate(150%) blur(14px);
+  -webkit-backdrop-filter: saturate(150%) blur(14px);
+  border-bottom: 1px solid rgba(11,26,32,.14);
+  color: var(--ink);
+}
+.docbar .mark { margin-right: auto; }
+.docbar__back {
+  font-family: var(--mono); font-size: .72rem; letter-spacing: .12em;
+  text-transform: uppercase; text-decoration: none; opacity: .72;
+  transition: opacity .3s var(--ease), color .3s var(--ease);
+}
+.docbar__back:hover { opacity: 1; color: var(--verd-deep); }
+
+.doc__wrap {
+  width: min(46rem, 100%);
+  margin-inline: auto;
+  padding: clamp(3rem, 8vw, 6rem) var(--gut) clamp(4rem, 9vw, 7rem);
+}
+
+.doc__title {
+  margin: 0;
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.03; letter-spacing: -.022em;
+}
+.doc__meta {
+  margin: 1.25rem 0 0;
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .14em;
+  text-transform: uppercase; color: #5c6f72;
+}
+.doc__lede {
+  margin: 2rem 0 0; font-size: 1.05rem; color: #3d4f52;
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid rgba(11,26,32,.16);
+}
+
+.doc__wrap h2 {
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 .9rem;
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.15; letter-spacing: -.014em;
+}
+.doc__wrap h3 {
+  margin: 1.8rem 0 .5rem;
+  font-family: var(--mono); font-size: .7rem; font-weight: 500;
+  letter-spacing: .15em; text-transform: uppercase; color: var(--verd-deep);
+}
+.doc__wrap p, .doc__wrap li { color: #3d4f52; }
+.doc__wrap p { margin: 0 0 1rem; }
+.doc__wrap ul { margin: 0 0 1rem; padding-left: 1.15rem; }
+.doc__wrap li { margin-bottom: .5rem; }
+.doc__wrap a { color: var(--verd-deep); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.doc__wrap strong { font-weight: 500; color: var(--ink); }
+
+.doc__wrap dl { margin: 0 0 1rem; }
+.doc__wrap dt {
+  font-family: var(--mono); font-size: .72rem; font-weight: 500;
+  letter-spacing: .08em; color: var(--ink); margin-top: .9rem;
+}
+.doc__wrap dd { margin: .15rem 0 0; color: #3d4f52; }
+
+/* Campo por preencher: tem de doer aos olhos até alguém lá pôr o valor certo */
+.todo {
+  background: #f6e0c8; color: #7a4a1c;
+  padding: .05em .4em; border-radius: 2px;
+  font-family: var(--mono); font-size: .82em; font-weight: 500;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+
+.doc__note {
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid rgba(11,26,32,.18); border-radius: 3px;
+  background: rgba(11,26,32,.03);
+  font-size: .92rem; color: #3d4f52;
+}
+.doc__note p:last-child { margin-bottom: 0; }

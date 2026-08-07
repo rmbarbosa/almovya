@@ -2,19 +2,25 @@
 
 Site institucional da **almovya.com** — planeamento privado de viagens e brokering.
 
-Página única (SPA estática), sem build e sem dependências. Abre com duplo clique no
+Estático, sem dependências. Um passo de build só para gerar a versão inglesa. Abre com duplo clique no
 `index.html` ou serve-se com qualquer servidor de ficheiros. Publica-se sozinho em
 almovya.com a cada push para `main`, via `.github/workflows/deploy-pages.yml`.
 
 ```
 website/
-├── index.html
+├── index.html              # português (fonte única)
+├── en/index.html           # inglês (GERADO — não editar)
+├── privacidade/  termos/   # páginas legais, escritas à mão
+├── en/privacy/   en/terms/
+├── robots.txt  sitemap.xml  llms.txt
 ├── CREDITS.md              # origem das fotografias
 └── assets/
     ├── css/styles.css
+    ├── fonts/              # woff2 alojados por nós + fonts.css
     ├── js/i18n.js          # dicionário PT / EN
     ├── js/app.js           # herói, rail, formulário
-    └── img/                # fotografias em 1200 e 2400 px + favicon
+    └── img/                # jpg + webp em 1200 e 2400 px
+tools/build-en.mjs          # gera a versão inglesa
 ```
 
 ## Ver localmente
@@ -39,7 +45,10 @@ noite (herói e princípio) → dia mineral (o que fazemos, como trabalhamos) �
   calcário `#e3e4df`, sal `#f0eee8`.
 - **Tipografia** — Instrument Serif (títulos e wordmark), Archivo (texto),
   IBM Plex Mono (coordenadas, horas e etiquetas — registo de instrumento, não
-  decoração).
+  decoração). Os ficheiros estão em `assets/fonts/`, **alojados por nós**:
+  carregá-los do Google Fonts transmitia o IP de cada visitante a um terceiro,
+  o que em Portugal obrigaria a consentimento. Só os subconjuntos latin e
+  latin-ext, só as variantes usadas — 412 KB no total.
 - **Wordmark** — só o nome, em maiúsculas com muito espaçamento. Sem brasão: houve
   um glifo de círculo com linha e pontos, e era o mesmo gráfico que o herói tinha,
   em miniatura. Saiu com ele.
@@ -90,6 +99,29 @@ descarta o envio em silêncio.
 (`https://formsubmit.co/ajax/<código>`). Trocar o endereço por esse código, para o
 email deixar de estar visível no código-fonte e não ser apanhado por robôs.
 
+## Páginas legais
+
+| | Português | Inglês |
+|---|---|---|
+| Privacidade | `/privacidade/` | `/en/privacy/` |
+| Termos | `/termos/` | `/en/terms/` |
+
+**Estas quatro são escritas à mão**, ao contrário da página principal — o
+`build-en.mjs` não lhes toca. Texto jurídico não se traduz por substituição de
+chaves, e cada língua merece ser lida por quem a fala. Ao alterar uma, alterar
+a par.
+
+Os campos por preencher estão marcados com `<span class="todo">` e aparecem
+realçados a laranja. **É de propósito**: um número de RNAVT inventado num site
+comercial é pior do que um espaço em branco visível. Procurar por `class="todo"`
+para os listar todos.
+
+A política de privacidade descreve o que o site faz de facto — verificado, não
+presumido: zero cookies, zero armazenamento local, zero carregamentos de
+terceiros no carregamento da página. Se acrescentar analytics, um mapa embebido
+ou um widget qualquer, **a política deixa de ser verdadeira** e passa a ser
+precisa uma faixa de consentimento.
+
 ## SEO e visibilidade em IA
 
 - `robots.txt` — permite explicitamente os rastreadores de IA (GPTBot,
@@ -125,11 +157,15 @@ Por fazer, quando houver informação para isso:
 
 ## Antes de publicar
 
-1. **Política de privacidade** — as ligações do rodapé apontam para `#`. Como os
-   dados do formulário passam pelo FormSubmit, o RGPD obriga a dizê-lo lá.
-2. **RNAVT** — o rodapé diz `RNAVT 0000`. É obrigatório para agências de viagens em
-   Portugal; substituir pelo número verdadeiro ou retirar a menção.
+1. **Preencher os `class="todo"`** — denominação social, morada da sede, NIF,
+   RNAVT, entidade RAL e prazo de conservação. São seis campos, repetidos nas
+   quatro páginas legais e no rodapé. Alguns são obrigatórios por lei.
+2. **Revisão jurídica** — os textos de privacidade e termos são um ponto de
+   partida sério, não um parecer. O enquadramento da intermediação de viagens em
+   Portugal (Decreto-Lei n.º 17/2018) merece olhos de advogado.
 3. **`reservas@almovya.com`** — está publicado como email de contacto. O MX de
    almovya.com é o reencaminhamento da Namecheap; confirmar que esta caixa existe e
    chega a alguém.
-4. **Fotografias** — são de banco de imagens (ver `website/CREDITS.md`).
+4. **Alias do FormSubmit** — trocar o endereço em `FORM_ENDPOINT` pelo código
+   anónimo, para o Gmail sair do código-fonte.
+5. **Fotografias** — são de banco de imagens (ver `website/CREDITS.md`).

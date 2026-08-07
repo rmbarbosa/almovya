@@ -154,7 +154,6 @@ window.ALMOVYA_I18N = {
     "form.send":     "Enviar pedido",
 
     "foot.tag":     "Planeamento privado de viagens e brokering · Porto",
-    "foot.legal":   "© 2026 Almovya. RNAVT 0000.",
     "foot.privacy": "Privacidade",
     "foot.terms":   "Termos"
   },
@@ -309,7 +308,6 @@ window.ALMOVYA_I18N = {
     "form.send":     "Send request",
 
     "foot.tag":     "Private travel planning and brokering · Porto",
-    "foot.legal":   "© 2026 Almovya. RNAVT 0000.",
     "foot.privacy": "Privacy",
     "foot.terms":   "Terms"
   }

@@ -108,7 +108,12 @@ const substituicoes = [
 ];
 for (const [de, para] of substituicoes) html = html.replace(de, para);
 
-/* 3. O comutador de língua troca de lado. */
+/* 3. As páginas legais têm caminhos próprios em cada língua. */
+html = html
+  .replace('href="/privacidade/"', 'href="/en/privacy/"')
+  .replace('href="/termos/"', 'href="/en/terms/"');
+
+/* 4. O comutador de língua troca de lado. */
 html = html.replace(
   /<a class="lang__btn is-on" href="\/" hreflang="pt-PT" lang="pt" aria-current="page">PT<\/a>/,
   '<a class="lang__btn" href="/" hreflang="pt-PT" lang="pt">PT</a>'
@@ -118,7 +123,7 @@ html = html.replace(
   '<a class="lang__btn is-on" href="/en/" hreflang="en" lang="en" aria-current="page">EN</a>'
 );
 
-/* 4. Dados estruturados na língua da página. */
+/* 5. Dados estruturados na língua da página. */
 const grafoEn = {
   "@context": "https://schema.org",
   "@graph": [
@@ -187,7 +192,7 @@ html = html.replace(
     "\n</script>"
 );
 
-/* 5. Verificações antes de escrever — melhor falhar aqui do que publicar
+/* 6. Verificações antes de escrever — melhor falhar aqui do que publicar
       uma página meia traduzida. */
 const problemas = [];
 if (trocados < 100) problemas.push(`só ${trocados} elementos traduzidos (esperados 100+)`);
@@ -202,6 +207,10 @@ for (const chave of ["hero.title1", "faq.q1", "con.title"]) {
 for (const chave of ["hero.lede", "man.claim", "faq.a2"]) {
   if (html.includes(escaparHtml(pt[chave])))
     problemas.push(`sobrou português em ${chave}`);
+}
+for (const caminhoPt of ['href="/privacidade/"', 'href="/termos/"']) {
+  if (html.includes(caminhoPt))
+    problemas.push(`ligação legal ainda aponta ao português: ${caminhoPt}`);
 }
 for (const ptTexto of Object.keys(ATRIBUTOS)) {
   if (html.includes(`"${ptTexto}"`))
