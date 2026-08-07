@@ -49,21 +49,33 @@ noite (herói e princípio) → dia mineral (o que fazemos, como trabalhamos) �
 - **Estrutura** — o processo é marcado em contagem decrescente real (T–90 … T–0),
   não em `01 / 02 / 03`. A ordem transporta informação verdadeira.
 
-## Duas línguas
+## Duas línguas, dois URLs
 
-Português por omissão, inglês no comutador do cabeçalho. O conteúdo português está
-escrito no HTML, por isso a página continua legível se o JavaScript falhar. A escolha
-do visitante fica guardada em `localStorage`.
+| Língua | URL | Ficheiro |
+|---|---|---|
+| Português | `https://almovya.com/` | `website/index.html` (escrito à mão) |
+| Inglês | `https://almovya.com/en/` | `website/en/index.html` (**gerado**) |
 
-Todo o texto traduzível usa `data-i18n="chave"`, com as chaves definidas em
-`assets/js/i18n.js`. Para acrescentar texto novo: põe-se o atributo no HTML e a chave
-nos **dois** dicionários. Convém confirmar que nenhuma ficou por traduzir:
+O português é a fonte única. **Não editar `website/en/index.html`** — é
+reescrito a cada publicação. Para mudar texto:
 
-```js
-// na consola do browser
-const {pt,en} = window.ALMOVYA_I18N, u = [...document.querySelectorAll('[data-i18n]')].map(e=>e.dataset.i18n);
-console.log(u.filter(k=>!pt[k]), u.filter(k=>!en[k]));   // deve dar [] []
-```
+1. Editar `website/index.html` (o português fica visível no HTML).
+2. Actualizar a chave correspondente nos **dois** dicionários de
+   `assets/js/i18n.js`.
+3. Correr `node tools/build-en.mjs`.
+
+O gerador recusa-se a escrever se a tradução ficar incompleta — verifica que
+traduziu 100+ elementos, que não sobrou português nas frases-âncora e que os
+`alt` e `aria-label` também mudaram. O workflow corre-o antes de publicar, por
+isso as duas versões não conseguem divergir.
+
+Cada língua tem o seu URL porque é isso que o `hreflang` promete aos motores de
+busca. Antes, o inglês era injectado por JavaScript sobre o mesmo endereço e era
+invisível para o Google. O comutador do cabeçalho são **ligações**, não botões.
+
+O JavaScript só traduz o que não existe no HTML: os waypoints do herói, as
+mensagens do formulário e os rótulos ARIA. A língua é lida do atributo `lang`
+do documento.
 
 ## Formulário de contacto
 
@@ -77,6 +89,39 @@ descarta o envio em silêncio.
 **Por fazer:** depois de activar a conta, o FormSubmit dá um alias anónimo
 (`https://formsubmit.co/ajax/<código>`). Trocar o endereço por esse código, para o
 email deixar de estar visível no código-fonte e não ser apanhado por robôs.
+
+## SEO e visibilidade em IA
+
+- `robots.txt` — permite explicitamente os rastreadores de IA (GPTBot,
+  ClaudeBot, PerplexityBot, OAI-SearchBot, Google-Extended, Applebot).
+- `sitemap.xml` — as duas páginas, declaradas como alternativas uma da outra.
+  **O `<lastmod>` é manual**: actualizar quando o conteúdo mudar de facto. Datas
+  novas a cada publicação são um sinal de frescura falso.
+- `llms.txt` — resumo legível por máquinas, com pares pergunta-resposta que
+  espelham como as pessoas perguntam a um assistente. Rever trimestralmente.
+- **Dados estruturados** — `@graph` com `TravelAgency` (morada, coordenadas,
+  horário, catálogo dos três serviços), `WebSite` e `FAQPage`. Validar em
+  [search.google.com/test/rich-results](https://search.google.com/test/rich-results).
+- **Imagens** — cada uma serve WebP via `<picture>`, com o JPEG como recurso de
+  reserva. Ao acrescentar imagens, gerar as duas versões:
+  `convert x.jpg -strip -quality 80 -define webp:method=6 x.webp`.
+  O `<picture>` tem `display: contents` para não entrar no layout.
+- **A secção de perguntas alimenta o `FAQPage`.** Se editar uma resposta no HTML,
+  editar também a cópia no JSON-LD e no dicionário — são três sítios. O schema
+  tem de corresponder ao texto visível, sob pena de penalização.
+
+Por fazer, quando houver informação para isso:
+
+- **Registar em [Bing Webmaster Tools](https://www.bing.com/webmasters)** — o
+  ChatGPT e o Copilot usam o índice do Bing, por isso alimenta a visibilidade em IA
+  directamente. E na Google Search Console.
+- **`sameAs` no schema** — LinkedIn, Instagram e afins, quando existirem. Ajuda os
+  motores a reconhecer a entidade.
+- **Um número na resposta sobre preços.** A resposta «Como cobram?» descreve a
+  estrutura mas não avança valores. Um valor concreto — nem que seja «a partir
+  de» — converte melhor e é muito mais citado por assistentes de IA.
+- **Autor com nome** nos conteúdos que vierem a existir. Conteúdo anónimo é
+  penalizado na selecção de citações.
 
 ## Antes de publicar
 

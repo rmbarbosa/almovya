@@ -22,6 +22,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      # Regenera a versão inglesa a partir do português e do dicionário.
+      # Falha a publicação se ficar meia traduzida — ver tools/build-en.mjs.
+      - name: Gerar /en/ a partir do português
+        run: node tools/build-en.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

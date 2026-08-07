@@ -51,6 +51,10 @@ body {
 }
 
 img { max-width: 100%; display: block; }
+
+/* O <picture> existe só para oferecer o WebP; não deve entrar no layout,
+   senão quebra os `height: 100%` das imagens que preenchem o contentor. */
+picture { display: contents; }
 a { color: inherit; }
 
 :focus-visible {
@@ -190,6 +194,7 @@ body[data-register="dark"]  .masthead { --mast-fg: var(--salt); --mast-bg: rgba(
 .lang__btn {
   background: none; border: 0; padding: .2rem .1rem; cursor: pointer;
   color: inherit; opacity: .5; font: inherit; letter-spacing: .08em;
+  text-decoration: none;
   transition: opacity .3s var(--ease), color .3s var(--ease);
 }
 .lang__btn:hover { opacity: .9; }
@@ -470,6 +475,26 @@ body[data-register="dark"]  .rail { --mast-fg: var(--salt); }
 }
 .proc__body p { margin: 0; color: var(--dim); }
 
+/* ── Perguntas ──────────────────────────────────────────── */
+.faq__list {
+  margin: 0; padding: 0;
+  max-width: 74rem;
+  border-top: 1px solid var(--rule);
+}
+.faq__item {
+  display: grid; gap: .5rem 3rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  padding: clamp(1.5rem, 2.8vw, 2.2rem) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.faq__item dt {
+  margin: 0;
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(1.2rem, 1.9vw, 1.55rem); line-height: 1.18; letter-spacing: -.012em;
+  text-wrap: balance;
+}
+.faq__item dd { margin: 0; color: var(--dim); font-size: .96rem; }
+
 /* ── Excerto ────────────────────────────────────────────── */
 .excerpt { background: var(--hull); }
 .excerpt__wrap {
@@ -693,6 +718,10 @@ body[data-register="dark"]  .rail { --mast-fg: var(--salt); }
   .mainnav, .masthead__cta { display: none; }
   .burger { display: flex; }
   .hero__title { max-width: 100%; }
+}
+
+@media (max-width: 760px) {
+  .faq__item { grid-template-columns: 1fr; gap: .6rem; }
 }
 
 @media (max-width: 620px) {

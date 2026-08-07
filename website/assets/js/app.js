@@ -118,11 +118,14 @@
   });
 
   /* ── Língua ─────────────────────────────────────────── */
+  /* Cada língua tem o seu URL — "/" e "/en/" — e cada página já vem escrita
+     na sua língua no HTML. Aqui só se lê qual delas é, para as cadeias que
+     vivem em JavaScript: waypoints, mensagens do formulário e rótulos ARIA.
+     O comutador do cabeçalho são ligações, não botões: é o que torna a versão
+     inglesa indexável e o que o hreflang promete aos motores de busca. */
   function pickInitialLang() {
-    /* Português por omissão. A escolha do visitante manda sobre isso. */
-    var saved = null;
-    try { saved = localStorage.getItem("almovya:lang"); } catch (e) { /* modo privado */ }
-    return (saved === "pt" || saved === "en") ? saved : "pt";
+    var l = (document.documentElement.lang || "pt").toLowerCase();
+    return l.indexOf("en") === 0 ? "en" : "pt";
   }
 
   function applyLang(next) {
@@ -140,12 +143,6 @@
     var desc = $('meta[name="description"]');
     if (desc) desc.setAttribute("content", d._meta.desc);
 
-    $$(".lang__btn").forEach(function (b) {
-      var on = b.getAttribute("data-lang") === next;
-      b.classList.toggle("is-on", on);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-
     if (burger) {
       var open = burger.getAttribute("aria-expanded") === "true";
       burger.setAttribute("aria-label", open ? d._aria.menuClose : d._aria.menuOpen);
@@ -154,13 +151,7 @@
     labelDots();
     paintWaypoint(wpIndex);
     clearFormErrors();
-
-    try { localStorage.setItem("almovya:lang", next); } catch (e) { /* ignorar */ }
   }
-
-  $$(".lang__btn").forEach(function (b) {
-    b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); });
-  });
 
   /* ── Rail, registo de cor e estado do masthead ──────── */
   var masthead = $("#masthead");
@@ -210,7 +201,7 @@
   /* ── Revelação ao scroll ────────────────────────────── */
   var revealSel = [
     ".manifesto__claim", ".manifesto__cols", ".facts",
-    ".secthead", ".svc__card", ".proc__step",
+    ".secthead", ".svc__card", ".proc__step", ".faq__item",
     ".legs", ".excerpt__fig", ".excerpt__foot",
     ".discretion__text", ".coords", ".form"
   ].join(",");

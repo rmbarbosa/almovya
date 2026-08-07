@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Duas páginas, uma por língua, declaradas como alternativas uma da outra.
+  Actualizar <lastmod> quando o conteúdo mudar de facto — datas inventadas
+  a cada publicação são um sinal de frescura falso e acabam por ser ignoradas.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+    <loc>https://almovya.com/</loc>
+    <lastmod>2026-08-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://almovya.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://almovya.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://almovya.com/"/>
+  </url>
+
+  <url>
+    <loc>https://almovya.com/en/</loc>
+    <lastmod>2026-08-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://almovya.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://almovya.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://almovya.com/"/>
+  </url>
+
+</urlset>

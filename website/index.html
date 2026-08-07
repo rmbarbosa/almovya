@@ -4,43 +4,97 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Almovya — Planeamento privado de viagens e brokering</title>
-<meta name="description" content="A Almovya desenha cada viagem de raiz e negoceia o que ela exige: aeronave, embarcação, residência, mesa, acesso. Sem catálogo, sem pacotes.">
+<meta name="description" content="Planeamento privado de viagens à medida e brokering de aviação, iates e residências. Sem catálogo nem pacotes: desenhamos o percurso e negociamos o que exige.">
 <meta name="theme-color" content="#07141a">
+<meta name="author" content="Almovya">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Almovya">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:title" content="Almovya — Planeamento privado de viagens e brokering">
 <meta property="og:description" content="Não vendemos destinos. Traçamos o percurso.">
 <meta property="og:url" content="https://almovya.com/">
-<meta property="og:image" content="https://almovya.com/assets/img/hero-1-costa-1200.jpg">
+<meta property="og:image" content="https://almovya.com/assets/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Falésias a cair sobre o mar mediterrânico, ao amanhecer.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://almovya.com/">
 
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://almovya.com/">
+<link rel="alternate" hreflang="pt-PT" href="https://almovya.com/">
+<link rel="alternate" hreflang="en" href="https://almovya.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://almovya.com/">
+
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="assets/img/hero-1-costa-2400.jpg" imagesrcset="assets/img/hero-1-costa-1200.jpg 1200w, assets/img/hero-1-costa-2400.jpg 2400w" imagesizes="100vw">
+<link rel="preload" as="image" type="image/webp" href="/assets/img/hero-1-costa-2400.webp" imagesrcset="/assets/img/hero-1-costa-1200.webp 1200w, /assets/img/hero-1-costa-2400.webp 2400w" imagesizes="100vw">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="/assets/css/styles.css">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "TravelAgency",
-  "name": "Almovya",
-  "url": "https://almovya.com/",
-  "description": "Planeamento privado de viagens e brokering de aviação, embarcações e residências.",
-  "email": "reservas@almovya.com",
-  "telephone": "+351227848579",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Rua da Graça 195 (EN 222 — km 6)",
-    "postalCode": "4430-839",
-    "addressLocality": "Avintes, Vila Nova de Gaia",
-    "addressCountry": "PT"
-  },
-  "openingHours": ["Mo-Fr 09:30-20:00", "Sa 09:30-19:00"],
-  "areaServed": "Worldwide"
+  "@graph": [
+    {
+      "@type": "TravelAgency",
+      "@id": "https://almovya.com/#organizacao",
+      "name": "Almovya",
+      "url": "https://almovya.com/",
+      "image": "https://almovya.com/assets/img/og-cover.jpg",
+      "description": "Planeamento privado de viagens à medida e brokering de aviação, embarcações e residências. Sem catálogo nem pacotes.",
+      "slogan": "Não vendemos destinos. Traçamos o percurso.",
+      "email": "reservas@almovya.com",
+      "telephone": "+351227848579",
+      "priceRange": "$$$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua da Graça 195 (EN 222 — km 6)",
+        "postalCode": "4430-839",
+        "addressLocality": "Avintes, Vila Nova de Gaia",
+        "addressRegion": "Porto",
+        "addressCountry": "PT"
+      },
+      "geo": { "@type": "GeoCoordinates", "latitude": 41.0895, "longitude": -8.5507 },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:30", "closes": "20:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:30", "closes": "19:00" }
+      ],
+      "areaServed": { "@type": "Place", "name": "Worldwide" },
+      "knowsLanguage": ["pt-PT", "en"],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Serviços",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Planeamento de viagens à medida", "description": "Itinerário desenhado de raiz, dia a dia, com alternativas e orçamento aberto." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Brokering de aviação privada, iates e residências", "description": "Negociação em nome do cliente, com verificação do operador, revisão de contratos e confirmação de seguros." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Acesso e concierge em terra", "description": "Mesas sem disponibilidade pública, visitas fora de horas, guias e especialistas, segurança e discrição." } }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://almovya.com/#site",
+      "url": "https://almovya.com/",
+      "name": "Almovya",
+      "inLanguage": "pt-PT",
+      "publisher": { "@id": "https://almovya.com/#organizacao" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://almovya.com/#perguntas",
+      "inLanguage": "pt-PT",
+      "mainEntity": [
+        { "@type": "Question", "name": "Qual é a diferença entre a Almovya e uma agência de viagens?", "acceptedAnswer": { "@type": "Answer", "text": "Uma agência vende um produto que já existe: um pacote, um circuito, um hotel com comissão negociada. A Almovya começa sem produto nenhum. Desenhamos o itinerário a partir da sua conversa e só depois vamos ao mercado contratar o que ele exige — aeronave, embarcação, residência, mesa. Não temos catálogo para escoar nem preferência por operador nenhum." } },
+        { "@type": "Question", "name": "Como cobram?", "acceptedAnswer": { "@type": "Answer", "text": "Em duas parcelas, ambas à vista. Uma taxa de planeamento, fixa e acordada antes de começarmos, que paga o desenho do itinerário. E uma comissão de intermediação sobre o que contratamos em seu nome, mostrada ao lado do preço do operador. Nunca recebe uma factura com um número só." } },
+        { "@type": "Question", "name": "Trabalham a partir de que orçamento?", "acceptedAnswer": { "@type": "Answer", "text": "Não publicamos um mínimo, porque o que faz sentido depende do que quer. Uma semana no Douro com aviação privada e uma travessia de três semanas no Mediterrâneo não se comparam. Na primeira conversa dizemos-lhe com franqueza se o que tem em mente se faz pelo que pensa gastar." } },
+        { "@type": "Question", "name": "Podem tratar só do avião, ou só do barco?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. O brokering funciona isolado do planeamento. Muitos clientes chegam com o itinerário já feito e só querem quem negoceie a aeronave, verifique o operador e reveja o contrato. Fazemos essa parte sem exigir o resto." } },
+        { "@type": "Question", "name": "Com quanto tempo devo contactar-vos?", "acceptedAnswer": { "@type": "Answer", "text": "Noventa dias antes da partida é o prazo confortável para percursos com embarcação ou residência, que têm disponibilidade limitada. Aviação privada e mesas resolvem-se em muito menos tempo. Já montámos viagens em nove dias: custa mais e escolhe-se menos, mas faz-se." } },
+        { "@type": "Question", "name": "O que acontece se algo correr mal em viagem?", "acceptedAnswer": { "@type": "Answer", "text": "Tem uma linha directa, 24 horas por dia, com a mesma pessoa que planeou a viagem. Todos os dossiers levam plano B escrito para o que costuma falhar: mau tempo, atraso de tripulação, restaurante que fecha. Se for preciso mudar o plano, mudamo-lo consigo." } }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -57,15 +111,16 @@
   <nav class="mainnav" id="mainnav" aria-label="Secções">
     <a href="#servicos" data-i18n="nav.services">O que fazemos</a>
     <a href="#processo" data-i18n="nav.process">Como trabalhamos</a>
+    <a href="#perguntas" data-i18n="nav.faq">Perguntas</a>
     <a href="#excerto" data-i18n="nav.excerpt">Excerto</a>
     <a href="#contacto" data-i18n="nav.contact">Contacto</a>
   </nav>
 
   <div class="masthead__end">
-    <div class="lang" role="group" aria-label="Língua / Language">
-      <button type="button" class="lang__btn is-on" data-lang="pt" aria-pressed="true">PT</button>
+    <div class="lang" aria-label="Língua / Language">
+      <a class="lang__btn is-on" href="/" hreflang="pt-PT" lang="pt" aria-current="page">PT</a>
       <span class="lang__sep" aria-hidden="true">/</span>
-      <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
+      <a class="lang__btn" href="/en/" hreflang="en" lang="en">EN</a>
     </div>
     <a class="btn btn--solid masthead__cta" href="#contacto" data-i18n="cta.talk">Falar connosco</a>
     <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Abrir menu">
@@ -79,6 +134,7 @@
   <nav class="drawer__nav" aria-label="Secções">
     <a href="#servicos" data-i18n="nav.services">O que fazemos</a>
     <a href="#processo" data-i18n="nav.process">Como trabalhamos</a>
+    <a href="#perguntas" data-i18n="nav.faq">Perguntas</a>
     <a href="#excerto" data-i18n="nav.excerpt">Excerto</a>
     <a href="#contacto" data-i18n="nav.contact">Contacto</a>
   </nav>
@@ -93,6 +149,7 @@
     <li><a href="#manifesto" data-rail="manifesto"><span class="rail__dot"></span><span class="rail__tag" data-i18n="rail.principle">Princípio</span></a></li>
     <li><a href="#servicos"  data-rail="servicos"><span class="rail__dot"></span><span class="rail__tag" data-i18n="rail.services">Funções</span></a></li>
     <li><a href="#processo"  data-rail="processo"><span class="rail__dot"></span><span class="rail__tag" data-i18n="rail.process">Método</span></a></li>
+    <li><a href="#perguntas" data-rail="perguntas"><span class="rail__dot"></span><span class="rail__tag" data-i18n="rail.faq">Perguntas</span></a></li>
     <li><a href="#excerto"   data-rail="excerto"><span class="rail__dot"></span><span class="rail__tag" data-i18n="rail.excerpt">Excerto</span></a></li>
     <li><a href="#contacto"  data-rail="contacto"><span class="rail__dot"></span><span class="rail__tag" data-i18n="rail.contact">Contacto</span></a></li>
   </ul>
@@ -105,24 +162,28 @@
   <!-- O percurso mostrado, não desenhado: quatro planos que mudam com a leitura -->
   <div class="hero__stage" id="heroStage">
     <figure class="hero__slide is-on" data-slide="0">
-      <img src="assets/img/hero-1-costa-2400.jpg"
-           srcset="assets/img/hero-1-costa-1200.jpg 1200w, assets/img/hero-1-costa-2400.jpg 2400w"
-           sizes="100vw" alt="Falésias a cair sobre o mar, ao largo da costa." fetchpriority="high" decoding="async">
+      <picture>
+        <source type="image/webp" srcset="/assets/img/hero-1-costa-1200.webp 1200w, /assets/img/hero-1-costa-2400.webp 2400w" sizes="100vw">
+        <img src="/assets/img/hero-1-costa-2400.jpg" srcset="/assets/img/hero-1-costa-1200.jpg 1200w, /assets/img/hero-1-costa-2400.jpg 2400w" sizes="100vw" alt="Falésias a cair sobre o mar, ao largo da costa." fetchpriority="high" decoding="async">
+      </picture>
     </figure>
     <figure class="hero__slide" data-slide="1">
-      <img src="assets/img/hero-2-mar-1200.jpg"
-           srcset="assets/img/hero-2-mar-1200.jpg 1200w, assets/img/hero-2-mar-2400.jpg 2400w"
-           sizes="100vw" alt="Água azul-turquesa sobre formações rochosas submersas." loading="lazy" decoding="async">
+      <picture>
+        <source type="image/webp" srcset="/assets/img/hero-2-mar-1200.webp 1200w, /assets/img/hero-2-mar-2400.webp 2400w" sizes="100vw">
+        <img src="/assets/img/hero-2-mar-1200.jpg" srcset="/assets/img/hero-2-mar-1200.jpg 1200w, /assets/img/hero-2-mar-2400.jpg 2400w" sizes="100vw" alt="Água azul-turquesa sobre formações rochosas submersas." loading="lazy" decoding="async">
+      </picture>
     </figure>
     <figure class="hero__slide" data-slide="2">
-      <img src="assets/img/hero-3-iate-1200.jpg"
-           srcset="assets/img/hero-3-iate-1200.jpg 1200w, assets/img/hero-3-iate-2400.jpg 2400w"
-           sizes="100vw" alt="Um iate visto de cima, fundeado em água azul-escura." loading="lazy" decoding="async">
+      <picture>
+        <source type="image/webp" srcset="/assets/img/hero-3-iate-1200.webp 1200w, /assets/img/hero-3-iate-2400.webp 2400w" sizes="100vw">
+        <img src="/assets/img/hero-3-iate-1200.jpg" srcset="/assets/img/hero-3-iate-1200.jpg 1200w, /assets/img/hero-3-iate-2400.jpg 2400w" sizes="100vw" alt="Um iate visto de cima, fundeado em água azul-escura." loading="lazy" decoding="async">
+      </picture>
     </figure>
     <figure class="hero__slide" data-slide="3">
-      <img src="assets/img/hero-4-ilha-1200.jpg"
-           srcset="assets/img/hero-4-ilha-1200.jpg 1200w, assets/img/hero-4-ilha-2400.jpg 2400w"
-           sizes="100vw" alt="Enseada de água turquesa com praia de areia branca e veleiros fundeados." loading="lazy" decoding="async">
+      <picture>
+        <source type="image/webp" srcset="/assets/img/hero-4-ilha-1200.webp 1200w, /assets/img/hero-4-ilha-2400.webp 2400w" sizes="100vw">
+        <img src="/assets/img/hero-4-ilha-1200.jpg" srcset="/assets/img/hero-4-ilha-1200.jpg 1200w, /assets/img/hero-4-ilha-2400.jpg 2400w" sizes="100vw" alt="Enseada de água turquesa com praia de areia branca e veleiros fundeados." loading="lazy" decoding="async">
+      </picture>
     </figure>
   </div>
 
@@ -185,7 +246,10 @@
     <div class="svc">
       <article class="svc__card">
         <figure class="svc__fig">
-          <img src="assets/img/planeamento-1200.jpg" srcset="assets/img/planeamento-1200.jpg 1200w, assets/img/planeamento-2400.jpg 2400w" sizes="(max-width:900px) 100vw, 33vw" alt="Lago imóvel ao crepúsculo, com a montanha reflectida na água." loading="lazy" decoding="async">
+          <picture>
+            <source type="image/webp" srcset="/assets/img/planeamento-1200.webp 1200w, /assets/img/planeamento-2400.webp 2400w" sizes="(max-width:900px) 100vw, 33vw">
+            <img src="/assets/img/planeamento-1200.jpg" srcset="/assets/img/planeamento-1200.jpg 1200w, /assets/img/planeamento-2400.jpg 2400w" sizes="(max-width:900px) 100vw, 33vw" alt="Lago imóvel ao crepúsculo, com a montanha reflectida na água." loading="lazy" decoding="async">
+          </picture>
         </figure>
         <h3 class="svc__name" data-i18n="svc.1name">Planeamento</h3>
         <p class="svc__claim" data-i18n="svc.1claim">Desenhamos o itinerário.</p>
@@ -198,7 +262,10 @@
 
       <article class="svc__card">
         <figure class="svc__fig">
-          <img src="assets/img/brokering-1200.jpg" srcset="assets/img/brokering-1200.jpg 1200w, assets/img/brokering-2400.jpg 2400w" sizes="(max-width:900px) 100vw, 33vw" alt="Aeronave privada iluminada em pista, à noite." loading="lazy" decoding="async">
+          <picture>
+            <source type="image/webp" srcset="/assets/img/brokering-1200.webp 1200w, /assets/img/brokering-2400.webp 2400w" sizes="(max-width:900px) 100vw, 33vw">
+            <img src="/assets/img/brokering-1200.jpg" srcset="/assets/img/brokering-1200.jpg 1200w, /assets/img/brokering-2400.jpg 2400w" sizes="(max-width:900px) 100vw, 33vw" alt="Aeronave privada iluminada em pista, à noite." loading="lazy" decoding="async">
+          </picture>
         </figure>
         <h3 class="svc__name" data-i18n="svc.2name">Brokering</h3>
         <p class="svc__claim" data-i18n="svc.2claim">Negociamos em seu nome.</p>
@@ -212,7 +279,10 @@
 
       <article class="svc__card">
         <figure class="svc__fig">
-          <img src="assets/img/acesso-1200.jpg" srcset="assets/img/acesso-1200.jpg 1200w, assets/img/acesso-2400.jpg 2400w" sizes="(max-width:900px) 100vw, 33vw" alt="Mesa posta à luz de velas, com cristais e prata." loading="lazy" decoding="async">
+          <picture>
+            <source type="image/webp" srcset="/assets/img/acesso-1200.webp 1200w, /assets/img/acesso-2400.webp 2400w" sizes="(max-width:900px) 100vw, 33vw">
+            <img src="/assets/img/acesso-1200.jpg" srcset="/assets/img/acesso-1200.jpg 1200w, /assets/img/acesso-2400.jpg 2400w" sizes="(max-width:900px) 100vw, 33vw" alt="Mesa posta à luz de velas, com cristais e prata." loading="lazy" decoding="async">
+          </picture>
         </figure>
         <h3 class="svc__name" data-i18n="svc.3name">Acesso</h3>
         <p class="svc__claim" data-i18n="svc.3claim">Abrimos as portas certas.</p>
@@ -276,6 +346,44 @@
   </div>
 </section>
 
+<!-- ── Perguntas ────────────────────────────────────────── -->
+<section class="section faq" id="perguntas" data-register="light">
+  <div class="wrap">
+    <header class="secthead">
+      <p class="eyebrow" data-i18n="faq.eyebrow">Perguntas</p>
+      <h2 class="secthead__title" data-i18n="faq.title">O que nos perguntam antes de decidir.</h2>
+      <p class="secthead__lede" data-i18n="faq.lede">Se a sua pergunta não estiver aqui, faça-a na conversa. Respondemos a tudo antes de haver qualquer compromisso.</p>
+    </header>
+
+    <dl class="faq__list">
+      <div class="faq__item">
+        <dt data-i18n="faq.q1">Qual é a diferença entre a Almovya e uma agência de viagens?</dt>
+        <dd data-i18n="faq.a1">Uma agência vende um produto que já existe: um pacote, um circuito, um hotel com comissão negociada. A Almovya começa sem produto nenhum. Desenhamos o itinerário a partir da sua conversa e só depois vamos ao mercado contratar o que ele exige — aeronave, embarcação, residência, mesa. Não temos catálogo para escoar nem preferência por operador nenhum.</dd>
+      </div>
+      <div class="faq__item">
+        <dt data-i18n="faq.q2">Como cobram?</dt>
+        <dd data-i18n="faq.a2">Em duas parcelas, ambas à vista. Uma taxa de planeamento, fixa e acordada antes de começarmos, que paga o desenho do itinerário. E uma comissão de intermediação sobre o que contratamos em seu nome, mostrada ao lado do preço do operador. Nunca recebe uma factura com um número só.</dd>
+      </div>
+      <div class="faq__item">
+        <dt data-i18n="faq.q3">Trabalham a partir de que orçamento?</dt>
+        <dd data-i18n="faq.a3">Não publicamos um mínimo, porque o que faz sentido depende do que quer. Uma semana no Douro com aviação privada e uma travessia de três semanas no Mediterrâneo não se comparam. Na primeira conversa dizemos-lhe com franqueza se o que tem em mente se faz pelo que pensa gastar.</dd>
+      </div>
+      <div class="faq__item">
+        <dt data-i18n="faq.q4">Podem tratar só do avião, ou só do barco?</dt>
+        <dd data-i18n="faq.a4">Sim. O brokering funciona isolado do planeamento. Muitos clientes chegam com o itinerário já feito e só querem quem negoceie a aeronave, verifique o operador e reveja o contrato. Fazemos essa parte sem exigir o resto.</dd>
+      </div>
+      <div class="faq__item">
+        <dt data-i18n="faq.q5">Com quanto tempo devo contactar-vos?</dt>
+        <dd data-i18n="faq.a5">Noventa dias antes da partida é o prazo confortável para percursos com embarcação ou residência, que têm disponibilidade limitada. Aviação privada e mesas resolvem-se em muito menos tempo. Já montámos viagens em nove dias: custa mais e escolhe-se menos, mas faz-se.</dd>
+      </div>
+      <div class="faq__item">
+        <dt data-i18n="faq.q6">O que acontece se algo correr mal em viagem?</dt>
+        <dd data-i18n="faq.a6">Tem uma linha directa, 24 horas por dia, com a mesma pessoa que planeou a viagem. Todos os dossiers levam plano B escrito para o que costuma falhar: mau tempo, atraso de tripulação, restaurante que fecha. Se for preciso mudar o plano, mudamo-lo consigo.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
 <!-- ── Excerto ──────────────────────────────────────────── -->
 <section class="section excerpt" id="excerto" data-register="dark">
   <div class="wrap excerpt__wrap">
@@ -322,7 +430,10 @@
     </div>
 
     <figure class="excerpt__fig">
-      <img src="assets/img/conves-1200.jpg" srcset="assets/img/conves-1200.jpg 1200w, assets/img/conves-2400.jpg 2400w" sizes="(max-width:900px) 100vw, 40vw" alt="Convés de teca de uma embarcação, com o mar aberto em frente." loading="lazy" decoding="async">
+      <picture>
+        <source type="image/webp" srcset="/assets/img/conves-1200.webp 1200w, /assets/img/conves-2400.webp 2400w" sizes="(max-width:900px) 100vw, 40vw">
+        <img src="/assets/img/conves-1200.jpg" srcset="/assets/img/conves-1200.jpg 1200w, /assets/img/conves-2400.jpg 2400w" sizes="(max-width:900px) 100vw, 40vw" alt="Convés de teca de uma embarcação, com o mar aberto em frente." loading="lazy" decoding="async">
+      </picture>
     </figure>
   </div>
 </section>
@@ -338,7 +449,10 @@
 <!-- ── Contacto ─────────────────────────────────────────── -->
 <section class="section contact" id="contacto" data-register="dark">
   <div class="contact__media">
-    <img src="assets/img/contacto-crepusculo-2400.jpg" srcset="assets/img/contacto-crepusculo-1200.jpg 1200w, assets/img/contacto-crepusculo-2400.jpg 2400w" sizes="100vw" alt="" loading="lazy" decoding="async">
+    <picture>
+      <source type="image/webp" srcset="/assets/img/contacto-crepusculo-1200.webp 1200w, /assets/img/contacto-crepusculo-2400.webp 2400w" sizes="100vw">
+      <img src="/assets/img/contacto-crepusculo-2400.jpg" srcset="/assets/img/contacto-crepusculo-1200.jpg 1200w, /assets/img/contacto-crepusculo-2400.jpg 2400w" sizes="100vw" alt="" loading="lazy" decoding="async">
+    </picture>
   </div>
 
   <div class="wrap contact__wrap">
@@ -418,7 +532,7 @@
   </div>
 </footer>
 
-<script src="assets/js/i18n.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="/assets/js/i18n.js"></script>
+<script src="/assets/js/app.js"></script>
 </body>
 </html>

@@ -28,6 +28,24 @@ window.ALMOVYA_I18N = {
     },
     _aria: { menuOpen: "Abrir menu", menuClose: "Fechar menu" },
 
+    "nav.faq":      "Perguntas",
+    "rail.faq":     "Perguntas",
+    "faq.eyebrow": "Perguntas",
+    "faq.title":   "O que nos perguntam antes de decidir.",
+    "faq.lede":    "Se a sua pergunta não estiver aqui, faça-a na conversa. Respondemos a tudo antes de haver qualquer compromisso.",
+    "faq.q1": "Qual é a diferença entre a Almovya e uma agência de viagens?",
+    "faq.a1": "Uma agência vende um produto que já existe: um pacote, um circuito, um hotel com comissão negociada. A Almovya começa sem produto nenhum. Desenhamos o itinerário a partir da sua conversa e só depois vamos ao mercado contratar o que ele exige — aeronave, embarcação, residência, mesa. Não temos catálogo para escoar nem preferência por operador nenhum.",
+    "faq.q2": "Como cobram?",
+    "faq.a2": "Em duas parcelas, ambas à vista. Uma taxa de planeamento, fixa e acordada antes de começarmos, que paga o desenho do itinerário. E uma comissão de intermediação sobre o que contratamos em seu nome, mostrada ao lado do preço do operador. Nunca recebe uma factura com um número só.",
+    "faq.q3": "Trabalham a partir de que orçamento?",
+    "faq.a3": "Não publicamos um mínimo, porque o que faz sentido depende do que quer. Uma semana no Douro com aviação privada e uma travessia de três semanas no Mediterrâneo não se comparam. Na primeira conversa dizemos-lhe com franqueza se o que tem em mente se faz pelo que pensa gastar.",
+    "faq.q4": "Podem tratar só do avião, ou só do barco?",
+    "faq.a4": "Sim. O brokering funciona isolado do planeamento. Muitos clientes chegam com o itinerário já feito e só querem quem negoceie a aeronave, verifique o operador e reveja o contrato. Fazemos essa parte sem exigir o resto.",
+    "faq.q5": "Com quanto tempo devo contactar-vos?",
+    "faq.a5": "Noventa dias antes da partida é o prazo confortável para percursos com embarcação ou residência, que têm disponibilidade limitada. Aviação privada e mesas resolvem-se em muito menos tempo. Já montámos viagens em nove dias: custa mais e escolhe-se menos, mas faz-se.",
+    "faq.q6": "O que acontece se algo correr mal em viagem?",
+    "faq.a6": "Tem uma linha directa, 24 horas por dia, com a mesma pessoa que planeou a viagem. Todos os dossiers levam plano B escrito para o que costuma falhar: mau tempo, atraso de tripulação, restaurante que fecha. Se for preciso mudar o plano, mudamo-lo consigo.",
+
     "skip": "Saltar para o conteúdo",
 
     "nav.services": "O que fazemos",
@@ -145,7 +163,7 @@ window.ALMOVYA_I18N = {
   en: {
     _meta: {
       title: "Almovya — Private travel planning and brokering",
-      desc: "Almovya designs every journey from scratch and negotiates what it takes: aircraft, vessel, residence, table, access. No catalogue, no packages."
+      desc: "Bespoke private travel planning and brokering of aircraft, yachts and residences. No catalogue, no packages: we design the route, then negotiate what it takes."
     },
     _wp: [
       { coord: "38°43′N 9°08′W", place: "Cascais",   note: "06:40 · wheels-up. Crew briefed at 05:15." },
@@ -164,6 +182,24 @@ window.ALMOVYA_I18N = {
       failed:  "We couldn't send that. Try again, or write to reservas@almovya.com."
     },
     _aria: { menuOpen: "Open menu", menuClose: "Close menu" },
+
+    "nav.faq":      "Questions",
+    "rail.faq":     "Questions",
+    "faq.eyebrow": "Questions",
+    "faq.title":   "What people ask before deciding.",
+    "faq.lede":    "If your question isn't here, ask it in the conversation. We answer everything before anything is committed.",
+    "faq.q1": "How is Almovya different from a travel agency?",
+    "faq.a1": "An agency sells a product that already exists: a package, a tour, a hotel on a negotiated commission. Almovya starts with no product at all. We design the itinerary from your conversation, and only then go to market for what it requires — aircraft, vessel, residence, table. We have no catalogue to clear and no preferred operator.",
+    "faq.q2": "How do you charge?",
+    "faq.a2": "In two parts, both in plain sight. A planning fee, fixed and agreed before we start, which pays for designing the itinerary. And a brokerage commission on what we contract on your behalf, shown next to the operator's own price. You never receive an invoice with a single number on it.",
+    "faq.q3": "What budget do you work from?",
+    "faq.a3": "We don't publish a minimum, because what makes sense depends on what you want. A week in the Douro with private aviation and a three-week Mediterranean crossing don't compare. In the first conversation we tell you frankly whether what you have in mind can be done for what you expect to spend.",
+    "faq.q4": "Can you handle only the aircraft, or only the vessel?",
+    "faq.a4": "Yes. Brokering works independently of planning. Many clients arrive with the itinerary already set and simply want someone to negotiate the aircraft, vet the operator and review the contract. We do that part without requiring the rest.",
+    "faq.q5": "How far ahead should I contact you?",
+    "faq.a5": "Ninety days before departure is comfortable for routes involving a vessel or a residence, where availability is limited. Private aviation and tables resolve in far less time. We have built trips in nine days: it costs more and you choose from less, but it can be done.",
+    "faq.q6": "What happens if something goes wrong mid-journey?",
+    "faq.a6": "You have a direct line, 24 hours a day, to the same person who planned the trip. Every dossier carries a written fallback for what usually fails: bad weather, a late crew, a restaurant that closes. If the plan has to change, we change it with you.",
 
     "skip": "Skip to content",
 
