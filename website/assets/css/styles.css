@@ -222,6 +222,14 @@ body[data-register="dark"]  .masthead { --mast-fg: var(--salt); --mast-bg: rgba(
   opacity: 0; transition: opacity .35s var(--ease);
 }
 .drawer.is-open { opacity: 1; }
+
+/* O atributo `hidden` do HTML é uma regra do browser, e qualquer `display`
+   de autor sobrepõe-se-lhe. Sem isto, a gaveta fica com display:flex e
+   opacity:0 — invisível, mas a cobrir a página inteira e a comer os cliques
+   de tudo o que está por baixo. O :not(.is-open) cobre ainda os 350 ms em
+   que a gaveta se está a fechar e o `hidden` ainda não voltou. */
+.drawer[hidden] { display: none; }
+.drawer:not(.is-open) { pointer-events: none; }
 .drawer__nav { display: flex; flex-direction: column; gap: 1.4rem; }
 .drawer__nav a {
   font-family: var(--display); font-size: clamp(2rem, 9vw, 3rem);

@@ -288,6 +288,34 @@
   var form   = $("#form");
   var status = $("#formStatus");
 
+  /* ── Travões contra robôs ───────────────────────────── */
+  /* Três sinais, nenhum deles visível para quem preenche a sério:
+       1. o isco `_honey`, que só um robô preenche;
+       2. o tempo — ninguém escreve nome, email e mensagem em menos de
+          quatro segundos, mas um robô preenche tudo de uma vez;
+       3. um evento de teclado ou rato genuíno (isTrusted), que um script
+          a atribuir .value não consegue forjar.
+     Quando um falha, mostramos "enviado" na mesma e não enviamos nada:
+     dizer ao robô que foi apanhado só o ensina a contornar. */
+  var abertoEm = Date.now();
+  var houveInteracaoReal = false;
+
+  if (form) {
+    ["input", "keydown", "pointerdown"].forEach(function (evt) {
+      form.addEventListener(evt, function (e) {
+        if (e.isTrusted) houveInteracaoReal = true;
+      }, true);
+    });
+  }
+
+  function pareceRobo() {
+    var isco = $("#f-hpot");
+    if (isco && isco.value) return true;
+    if (Date.now() - abertoEm < 4000) return true;
+    if (!houveInteracaoReal) return true;
+    return false;
+  }
+
   function showError(inputId, msg) {
     var input = document.getElementById(inputId);
     var slot  = $('[data-err="' + inputId + '"]');
@@ -322,6 +350,14 @@
       }
 
       var btn = $(".form__submit", form);
+
+      if (pareceRobo()) {
+        form.reset();
+        form.classList.add("is-sent");
+        status.textContent = err.sent;
+        return;
+      }
+
       status.textContent = err.sending;
       status.classList.remove("is-error");
       if (btn) btn.disabled = true;
