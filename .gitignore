@@ -1,0 +1,9 @@
+# Ferramentas
+.playwright-mcp/
+node_modules/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.swp
+*~
