@@ -1,4 +1,4 @@
-/* Almovya — dicionário PT / EN.
+/* Almovya: dicionário PT / EN.
    Chaves iguais nos dois idiomas. `_wp` alimenta a leitura de instrumento
    do herói; `_err` as mensagens do formulário; `_meta` o título e a descrição. */
 
@@ -7,8 +7,8 @@ window.ALMOVYA_I18N = {
   /* ── Português ──────────────────────────────────────── */
   pt: {
     _meta: {
-      title: "Planeamento privado de viagens e brokering — Almovya",
-      desc: "Planeamento privado de viagens à medida: voos, estadias, hotéis, deslocações e eventos privados. Sem catálogo nem pacotes — desenhamos o percurso e negociamos tudo."
+      title: "Planeamento privado de viagens e brokering · Almovya",
+      desc: "Planeamento privado de viagens à medida: voos, estadias, hotéis, deslocações e eventos privados. Desenhamos o percurso de raiz e negociamos tudo em seu nome."
     },
     _wp: [
       { coord: "38°43′N 9°08′W", place: "Cascais",   note: "06:40 · descolagem. Tripulação briefada às 05:15." },
@@ -18,7 +18,7 @@ window.ALMOVYA_I18N = {
     ],
     _err: {
       name:    "Escreva o seu nome.",
-      email:   "Escreva um email válido — é por aí que respondemos.",
+      email:   "Escreva um email válido: é por aí que respondemos.",
       message: "Diga-nos em duas linhas o que tem em mente.",
       consent: "Precisamos desta autorização para lhe responder.",
       sending: "A enviar…",
@@ -32,19 +32,19 @@ window.ALMOVYA_I18N = {
     "rail.faq":     "Perguntas",
     "faq.eyebrow": "Perguntas",
     "faq.title":   "O que nos perguntam antes de decidir.",
-    "faq.lede":    "Se a sua pergunta não estiver aqui, faça-a na conversa. Respondemos a tudo antes de haver qualquer compromisso.",
+    "faq.lede":    "Traga as restantes para a conversa. Respondemos a tudo, com todo o gosto.",
     "faq.q1": "Qual é a diferença entre a Almovya e uma agência de viagens?",
-    "faq.a1": "Uma agência vende um produto que já existe: um pacote, um circuito, um hotel com comissão negociada. A Almovya começa sem produto nenhum. Desenhamos o itinerário a partir da sua conversa e só depois vamos ao mercado contratar o que ele exige — aeronave, embarcação, residência, mesa. Não temos catálogo para escoar nem preferência por operador nenhum.",
+    "faq.a1": "A Almovya trabalha exclusivamente para si. O itinerário nasce da sua conversa e é desenhado de raiz; só depois contratamos no mercado o que ele pede: a aeronave, a embarcação, a residência, a mesa. Escolhemos cada operador em plena liberdade, pelo mérito e pelo que serve a sua viagem.",
     "faq.q2": "Como cobram?",
-    "faq.a2": "Em duas parcelas, ambas à vista. Uma taxa de planeamento, fixa e acordada antes de começarmos, que paga o desenho do itinerário. E uma comissão de intermediação sobre o que contratamos em seu nome, mostrada ao lado do preço do operador. Nunca recebe uma factura com um número só.",
+    "faq.a2": "Em duas parcelas, ambas à vista. Uma taxa de planeamento, fixa e acordada antes de começarmos, que paga o desenho do itinerário. E uma comissão de intermediação sobre o que contratamos em seu nome, mostrada ao lado do preço do operador. Recebe sempre a conta com todo o detalhe.",
     "faq.q3": "Trabalham a partir de que orçamento?",
-    "faq.a3": "Não publicamos um mínimo, porque o que faz sentido depende do que quer. Uma semana no Douro com aviação privada e uma travessia de três semanas no Mediterrâneo não se comparam. Na primeira conversa dizemos-lhe com franqueza se o que tem em mente se faz pelo que pensa gastar.",
+    "faq.a3": "Cada viagem tem a sua medida. Uma semana no Douro com aviação privada e uma travessia de três semanas no Mediterrâneo são mundos diferentes. Na primeira conversa dizemos-lhe com franqueza o que é possível com o valor que tem em mente.",
     "faq.q4": "Podem tratar só do avião, ou só do barco?",
-    "faq.a4": "Sim. O brokering funciona isolado do planeamento. Muitos clientes chegam com o itinerário já feito e só querem quem negoceie a aeronave, verifique o operador e reveja o contrato. Fazemos essa parte sem exigir o resto.",
+    "faq.a4": "Sim, com todo o gosto. O brokering vive por si próprio. Muitos clientes chegam com o itinerário definido e confiam-nos a negociação da aeronave, a verificação do operador e a revisão do contrato. Fazemos essa parte, e a porta fica aberta para o resto.",
     "faq.q5": "Com quanto tempo devo contactar-vos?",
-    "faq.a5": "Noventa dias antes da partida é o prazo confortável para percursos com embarcação ou residência, que têm disponibilidade limitada. Aviação privada e mesas resolvem-se em muito menos tempo. Já montámos viagens em nove dias: custa mais e escolhe-se menos, mas faz-se.",
-    "faq.q6": "O que acontece se algo correr mal em viagem?",
-    "faq.a6": "Tem uma linha directa, 24 horas por dia, com a mesma pessoa que planeou a viagem. Todos os dossiers levam plano B escrito para o que costuma falhar: mau tempo, atraso de tripulação, restaurante que fecha. Se for preciso mudar o plano, mudamo-lo consigo.",
+    "faq.a5": "Noventa dias antes da partida é o prazo confortável para percursos com embarcação ou residência, os mais requisitados. Aviação privada e mesas resolvem-se em muito menos tempo. Com mais prazo há mais escolha; e, quando é preciso, já montámos viagens em nove dias.",
+    "faq.q6": "E se os planos mudarem em viagem?",
+    "faq.a6": "Tem uma linha directa, 24 horas por dia, com a mesma pessoa que planeou a viagem. Cada dossier inclui alternativas escritas para os imprevistos habituais: o tempo, um atraso, uma casa que fecha. Se o plano tiver de mudar, muda consigo, e a viagem continua.",
 
     "skip": "Saltar para o conteúdo",
 
@@ -65,17 +65,17 @@ window.ALMOVYA_I18N = {
     "rail.contact":   "Contacto",
 
     "hero.eyebrow": "Planeamento privado e brokering · Porto",
-    "hero.title1":  "Não vendemos destinos.",
+    "hero.title1":  "Cada viagem é única.",
     "hero.title2":  "Traçamos ",
-    "hero.title3":  "o percurso",
-    "hero.lede":    "A Almovya desenha cada viagem de raiz. Sem catálogo, sem pacotes — o plano que faz sentido para si, e a negociação de tudo o que ele exige: voo, estadia, deslocação em terra, mesa reservada, evento privado.",
+    "hero.title3":  "o seu percurso",
+    "hero.lede":    "A Almovya desenha cada viagem de raiz. Um plano feito à sua medida e a negociação de tudo o que ele pede: o voo, a estadia, as deslocações, a mesa reservada, o evento privado.",
 
     "readout.label": "Percurso 0417 · Atlântico–Mediterrâneo",
 
     "man.eyebrow": "O nosso princípio",
-    "man.claim":   "Um pacote é uma decisão que outra pessoa já tomou por si.",
-    "man.body1":   "Trabalhamos ao contrário. Começamos pela conversa, não pelo destino — quanto tempo tem, com quem viaja, o que não está disponível para negociar.",
-    "man.body2":   "O percurso aparece depois. E só depois vamos ao mercado buscar aquilo que ele exige, ao preço que ele deve custar.",
+    "man.claim":   "Cada percurso nasce de uma conversa.",
+    "man.body1":   "Começamos pela conversa: o tempo de que dispõe, com quem viaja, o que faz questão de viver.",
+    "man.body2":   "O percurso desenha-se a partir daí. Com ele definido, escolhemos no mercado o melhor para cada momento, ao preço justo.",
     "man.f1t": "Um interlocutor",
     "man.f1b": "A mesma pessoa do primeiro telefonema ao regresso.",
     "man.f2t": "Comissões à vista",
@@ -85,12 +85,12 @@ window.ALMOVYA_I18N = {
 
     "svc.eyebrow": "O que fazemos",
     "svc.title":   "Três funções, uma equipa.",
-    "svc.lede":    "Pode pedir-nos as três ou só uma. A maioria dos clientes começa por uma e acaba por nos passar o resto.",
+    "svc.lede":    "Pode pedir-nos as três ou só uma. A maioria dos clientes começa por uma e acaba por nos confiar o resto.",
     "svc.1name":  "Planeamento",
     "svc.1claim": "Desenhamos o itinerário.",
-    "svc.1a": "Leitura do que quer — e do que não quer",
-    "svc.1b": "Roteiro dia a dia, com alternativas para mau tempo",
-    "svc.1c": "Estadias escolhidas uma a uma, não por categoria",
+    "svc.1a": "Uma leitura atenta do que deseja",
+    "svc.1b": "Roteiro dia a dia, com alternativas sempre prontas",
+    "svc.1c": "Estadias escolhidas uma a uma",
     "svc.1d": "Orçamento aberto, revisto a cada decisão",
     "svc.2name":  "Brokering",
     "svc.2claim": "Negociamos em seu nome.",
@@ -109,17 +109,17 @@ window.ALMOVYA_I18N = {
 
     "proc.eyebrow": "Como trabalhamos",
     "proc.title":   "Do primeiro telefonema à descolagem.",
-    "proc.lede":    "Contamos os dias a partir da partida. Estes são os prazos típicos — encurtamo-los quando é preciso.",
+    "proc.lede":    "Contamos os dias a partir da partida. São os prazos típicos, que encurtamos sempre que preciso.",
     "proc.1t": "A conversa",
-    "proc.1b": "Sessenta a noventa minutos, sem compromisso e sem custo. Percebemos o que quer, o que não quer, e com que orçamento trabalhamos.",
+    "proc.1b": "Sessenta a noventa minutos, por nossa conta. Percebemos o que deseja, o que valoriza e o orçamento com que vamos trabalhar.",
     "proc.2t": "O traçado",
-    "proc.2b": "Recebe dois ou três percursos alternativos, com custos reais e o raciocínio por trás de cada um. Escolhe, corta, muda.",
+    "proc.2b": "Recebe dois ou três percursos alternativos, com custos reais e o raciocínio por trás de cada um. Escolhe, ajusta, decide.",
     "proc.3t": "A negociação",
     "proc.3b": "Vamos ao mercado. Operadores verificados, contratos revistos, seguros confirmados por escrito antes de qualquer pagamento.",
     "proc.4t": "O dossier",
     "proc.4b": "Horas, moradas, contactos e planos B num só documento. Toda a gente em terra já foi avisada de que chega.",
     "proc.5t": "Em viagem",
-    "proc.5b": "Linha directa, 24 horas. Se algo mudar, mudamos o plano consigo — de preferência antes de dar por isso.",
+    "proc.5b": "Linha directa, 24 horas. Se algo mudar, mudamos o plano consigo, de preferência antes de dar por isso.",
 
     "exc.eyebrow": "Excerto · Percurso 0417",
     "exc.title":   "Como se lê um plano nosso.",
@@ -131,11 +131,11 @@ window.ALMOVYA_I18N = {
     "exc.foot": "O dossier tem catorze páginas. Esta é a primeira.",
 
     "dis.eyebrow": "Discrição",
-    "dis.text":    "Acordo de confidencialidade por defeito. Não publicamos clientes, nem fotografias de viagens que planeámos. Os seus dados são tratados em Portugal, ao abrigo do RGPD.",
+    "dis.text":    "Acordo de confidencialidade por defeito. O que planeamos consigo fica entre nós. Os seus dados são tratados em Portugal, ao abrigo do RGPD.",
 
     "con.eyebrow": "Falar connosco",
     "con.title":   "Diga-nos o que tem em mente.",
-    "con.lede":    "Respondemos em 24 horas úteis. A primeira conversa não tem custo nem compromisso — e não fica com nada marcado.",
+    "con.lede":    "Respondemos em 24 horas úteis. A primeira conversa é por nossa conta e serve apenas para nos conhecermos.",
     "con.dt.addr":  "Escritório",
     "con.dt.phone": "Telefone",
     "con.dt.mail":  "Email",
@@ -164,8 +164,8 @@ window.ALMOVYA_I18N = {
   /* ── English ────────────────────────────────────────── */
   en: {
     _meta: {
-      title: "Private travel planning and brokering — Almovya",
-      desc: "Bespoke private travel planning and brokering of aircraft, yachts and residences. No catalogue, no packages: we design the route, then negotiate what it takes."
+      title: "Private travel planning and brokering · Almovya",
+      desc: "Bespoke private travel planning: flights, stays, hotels, transfers and private events. We design your course from scratch and negotiate it all on your behalf."
     },
     _wp: [
       { coord: "38°43′N 9°08′W", place: "Cascais",   note: "06:40 · wheels-up. Crew briefed at 05:15." },
@@ -175,7 +175,7 @@ window.ALMOVYA_I18N = {
     ],
     _err: {
       name:    "Please enter your name.",
-      email:   "Enter a valid email — that's where we reply.",
+      email:   "Enter a valid email: that's where we reply.",
       message: "Tell us in two lines what you have in mind.",
       consent: "We need this permission to reply to you.",
       sending: "Sending…",
@@ -189,19 +189,19 @@ window.ALMOVYA_I18N = {
     "rail.faq":     "Questions",
     "faq.eyebrow": "Questions",
     "faq.title":   "What people ask before deciding.",
-    "faq.lede":    "If your question isn't here, ask it in the conversation. We answer everything before anything is committed.",
+    "faq.lede":    "Bring the rest to the conversation. We answer everything, gladly.",
     "faq.q1": "How is Almovya different from a travel agency?",
-    "faq.a1": "An agency sells a product that already exists: a package, a tour, a hotel on a negotiated commission. Almovya starts with no product at all. We design the itinerary from your conversation, and only then go to market for what it requires — aircraft, vessel, residence, table. We have no catalogue to clear and no preferred operator.",
+    "faq.a1": "Almovya works exclusively for you. The itinerary is born from your conversation and designed from scratch; only then do we contract in the market what it calls for: the aircraft, the vessel, the residence, the table. We choose every operator in full freedom, on merit and for what serves your journey.",
     "faq.q2": "How do you charge?",
-    "faq.a2": "In two parts, both in plain sight. A planning fee, fixed and agreed before we start, which pays for designing the itinerary. And a brokerage commission on what we contract on your behalf, shown next to the operator's own price. You never receive an invoice with a single number on it.",
+    "faq.a2": "In two parts, both in plain sight. A planning fee, fixed and agreed before we start, which pays for designing the itinerary. And a brokerage commission on what we contract on your behalf, shown next to the operator's own price. You always receive the account in full detail.",
     "faq.q3": "What budget do you work from?",
-    "faq.a3": "We don't publish a minimum, because what makes sense depends on what you want. A week in the Douro with private aviation and a three-week Mediterranean crossing don't compare. In the first conversation we tell you frankly whether what you have in mind can be done for what you expect to spend.",
+    "faq.a3": "Every journey has its own measure. A week in the Douro with private aviation and a three-week Mediterranean crossing are different worlds. In the first conversation we tell you frankly what is possible with the figure you have in mind.",
     "faq.q4": "Can you handle only the aircraft, or only the vessel?",
-    "faq.a4": "Yes. Brokering works independently of planning. Many clients arrive with the itinerary already set and simply want someone to negotiate the aircraft, vet the operator and review the contract. We do that part without requiring the rest.",
+    "faq.a4": "Yes, gladly. Brokering stands on its own. Many clients arrive with the itinerary settled and entrust us with negotiating the aircraft, vetting the operator and reviewing the contract. We do that part, and the door stays open for the rest.",
     "faq.q5": "How far ahead should I contact you?",
-    "faq.a5": "Ninety days before departure is comfortable for routes involving a vessel or a residence, where availability is limited. Private aviation and tables resolve in far less time. We have built trips in nine days: it costs more and you choose from less, but it can be done.",
-    "faq.q6": "What happens if something goes wrong mid-journey?",
-    "faq.a6": "You have a direct line, 24 hours a day, to the same person who planned the trip. Every dossier carries a written fallback for what usually fails: bad weather, a late crew, a restaurant that closes. If the plan has to change, we change it with you.",
+    "faq.a5": "Ninety days before departure is comfortable for routes involving a vessel or a residence, the most sought after. Private aviation and tables resolve in far less time. More notice brings more choice; and, when needed, we have built journeys in nine days.",
+    "faq.q6": "What if plans change mid-journey?",
+    "faq.a6": "You have a direct line, 24 hours a day, to the same person who planned the trip. Every dossier carries written alternatives for the usual surprises: the weather, a delay, a house that closes. If the plan must change, it changes with you, and the journey continues.",
 
     "skip": "Skip to content",
 
@@ -222,17 +222,17 @@ window.ALMOVYA_I18N = {
     "rail.contact":   "Contact",
 
     "hero.eyebrow": "Private travel planning and brokering · Porto",
-    "hero.title1":  "We don't sell destinations.",
+    "hero.title1":  "Every journey is unique.",
     "hero.title2":  "We plot ",
-    "hero.title3":  "the course",
-    "hero.lede":    "Almovya designs each journey from scratch. No catalogue, no packages — the plan that makes sense for you, and the negotiation of everything it requires: the flight, the stay, the transfers, the table, the private event.",
+    "hero.title3":  "your course",
+    "hero.lede":    "Almovya designs each journey from scratch. A plan made to your measure, and the negotiation of everything it calls for: the flight, the stay, the transfers, the table, the private event.",
 
     "readout.label": "Route 0417 · Atlantic–Mediterranean",
 
     "man.eyebrow": "Our principle",
-    "man.claim":   "A package is a decision somebody else has already made for you.",
-    "man.body1":   "We work backwards. We start with the conversation, not the destination — how long you have, who travels with you, what isn't up for negotiation.",
-    "man.body2":   "The route comes after. And only then do we go to market for what it requires, at what it ought to cost.",
+    "man.claim":   "Every course begins with a conversation.",
+    "man.body1":   "We start with the conversation: the time you have, who travels with you, what you most want to live.",
+    "man.body2":   "The course takes shape from there. Once it is settled, we choose the best the market holds for each moment, at the right price.",
     "man.f1t": "One point of contact",
     "man.f1b": "The same person from the first call to your return.",
     "man.f2t": "Commissions in plain sight",
@@ -242,12 +242,12 @@ window.ALMOVYA_I18N = {
 
     "svc.eyebrow": "What we do",
     "svc.title":   "Three roles, one team.",
-    "svc.lede":    "Ask us for all three or just one. Most clients start with one and end up handing us the rest.",
+    "svc.lede":    "Ask us for all three or just one. Most clients start with one and end up entrusting us with the rest.",
     "svc.1name":  "Planning",
     "svc.1claim": "We design the itinerary.",
-    "svc.1a": "A reading of what you want — and what you don't",
-    "svc.1b": "Day-by-day routing, with alternatives for bad weather",
-    "svc.1c": "Stays chosen one by one, not by star rating",
+    "svc.1a": "A careful reading of what you wish for",
+    "svc.1b": "Day-by-day routing, with alternatives always ready",
+    "svc.1c": "Stays chosen one by one",
     "svc.1d": "An open budget, revised at every decision",
     "svc.2name":  "Brokering",
     "svc.2claim": "We negotiate on your behalf.",
@@ -266,17 +266,17 @@ window.ALMOVYA_I18N = {
 
     "proc.eyebrow": "How we work",
     "proc.title":   "From the first call to wheels-up.",
-    "proc.lede":    "We count the days back from departure. These are the usual timings — we compress them when we have to.",
+    "proc.lede":    "We count the days back from departure. These are the usual timings, and we shorten them whenever needed.",
     "proc.1t": "The conversation",
-    "proc.1b": "Sixty to ninety minutes, no commitment and no charge. We work out what you want, what you don't, and what budget we're working to.",
+    "proc.1b": "Sixty to ninety minutes, on us. We learn what you wish for, what you value, and the budget we will work with.",
     "proc.2t": "The plot",
-    "proc.2b": "You get two or three alternative routes, with real costs and the reasoning behind each one. You choose, cut, change.",
+    "proc.2b": "You get two or three alternative routes, with real costs and the reasoning behind each one. You choose, refine, decide.",
     "proc.3t": "The negotiation",
     "proc.3b": "We go to market. Vetted operators, contracts reviewed, insurance confirmed in writing before any payment.",
     "proc.4t": "The dossier",
     "proc.4b": "Times, addresses, contacts and fallbacks in a single document. Everyone on the ground already knows you're coming.",
     "proc.5t": "In transit",
-    "proc.5b": "A direct line, 24 hours. If something changes, we change the plan with you — ideally before you notice.",
+    "proc.5b": "A direct line, 24 hours. If something changes, the plan changes with you, ideally before you notice.",
 
     "exc.eyebrow": "Excerpt · Route 0417",
     "exc.title":   "What one of our plans reads like.",
@@ -288,11 +288,11 @@ window.ALMOVYA_I18N = {
     "exc.foot": "The dossier runs to fourteen pages. This is the first.",
 
     "dis.eyebrow": "Discretion",
-    "dis.text":    "A confidentiality agreement by default. We don't publish clients, or photographs of journeys we planned. Your data is handled in Portugal, under the GDPR.",
+    "dis.text":    "A confidentiality agreement by default. What we plan with you stays between us. Your data is handled in Portugal, under the GDPR.",
 
     "con.eyebrow": "Talk to us",
     "con.title":   "Tell us what you have in mind.",
-    "con.lede":    "We reply within one business day. The first conversation costs nothing and commits you to nothing — and books nothing.",
+    "con.lede":    "We reply within one business day. The first conversation is on us and serves simply for us to meet.",
     "con.dt.addr":  "Office",
     "con.dt.phone": "Telephone",
     "con.dt.mail":  "Email",

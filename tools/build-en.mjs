@@ -57,7 +57,7 @@ const ATRIBUTOS = {
     "A table laid by candlelight, with crystal and silver.",
   "Convés de teca de uma embarcação, com o mar aberto em frente.":
     "A vessel's teak deck, open sea ahead.",
-  "Almovya — início": "Almovya — home",
+  "Almovya, início": "Almovya, home",
   "Secções": "Sections",
   "Progresso da página": "Page progress",
   "Abrir menu": "Open menu",
@@ -84,7 +84,7 @@ const substituicoes = [
   ],
   [
     /(<meta property="og:description" content=")[^"]*(">)/,
-    "$1We don't sell destinations. We plot the course.$2",
+    "$1Every journey is unique. We plot your course.$2",
   ],
   [
     /(<meta property="og:url" content=")[^"]*(">)/,
@@ -128,14 +128,14 @@ const grafoEn = {
       url: "https://almovya.com/en/",
       image: "https://almovya.com/assets/img/og-cover.jpg",
       description:
-        "Bespoke private travel planning and brokering: flights, stays and hotels, vessels, residences, ground transfers and private events. No catalogue, no packages.",
-      slogan: "We don't sell destinations. We plot the course.",
+        "Bespoke private travel planning and brokering: flights, stays and hotels, vessels, residences, ground transfers and private events. Every journey designed from scratch.",
+      slogan: "Every journey is unique. We plot your course.",
       email: "reservas@almovya.com",
       telephone: "+351227848579",
       priceRange: "$$$$",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Rua da Graça 195 (EN 222 — km 6)",
+        streetAddress: "Rua da Graça 195 (EN 222, km 6)",
         postalCode: "4430-839",
         addressLocality: "Avintes, Vila Nova de Gaia",
         addressRegion: "Porto",
@@ -152,7 +152,7 @@ const grafoEn = {
         "@type": "OfferCatalog",
         name: "Services",
         itemListElement: [
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Bespoke travel planning", description: "An itinerary designed from scratch, day by day, with stays chosen one by one, alternatives for bad weather and an open budget." } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Bespoke travel planning", description: "An itinerary designed from scratch, day by day, with stays chosen one by one, alternatives always ready and an open budget." } },
           { "@type": "Offer", itemOffered: { "@type": "Service", name: "Aviation, vessel, hotel and residence brokering", description: "Negotiation on the client's behalf of private flights, yachts, hotels and suites, residences and ground transfers, with operator vetting, contract review and insurance confirmed in writing." } },
           { "@type": "Offer", itemOffered: { "@type": "Service", name: "Access, private events and on-the-ground concierge", description: "Tables with no public availability, private event planning, after-hours visits, guides and specialists, security and discretion." } },
         ],

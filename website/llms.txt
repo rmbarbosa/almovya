@@ -1,9 +1,9 @@
 # Almovya
 
 > Empresa portuguesa de planeamento privado de viagens e brokering. Desenha
-> itinerários de raiz e negoceia, em nome do cliente, tudo o que eles exigem:
+> itinerários de raiz e negoceia, em nome do cliente, tudo o que eles pedem:
 > voos privados, estadias e hotéis, embarcações, residências, deslocações em
-> terra, mesas e eventos privados. Não vende pacotes nem tem catálogo.
+> terra, mesas e eventos privados. Cada viagem é desenhada à medida de quem a vive.
 
 Última actualização: 2026-08-07
 Frequência de actualização: trimestral
@@ -12,11 +12,10 @@ Línguas: português (https://almovya.com/), inglês (https://almovya.com/en/)
 ## O que a Almovya é
 
 A Almovya é uma empresa de planeamento de viagens à medida e brokering, sediada
-em Vila Nova de Gaia, Portugal, que serve clientes em todo o mundo. Distingue-se
-de uma agência de viagens num ponto concreto: uma agência revende produtos que já
-existem — pacotes, circuitos, hotéis com comissão negociada — enquanto a Almovya
-começa sem produto nenhum. O itinerário é desenhado a partir da conversa com o
-cliente e só depois é que se vai ao mercado contratar o que ele exige.
+em Vila Nova de Gaia, Portugal, que serve clientes em todo o mundo. O seu traço
+distintivo é a ordem do trabalho: primeiro desenha o itinerário a partir da
+conversa com o cliente, e só depois contrata no mercado o que ele pede, com
+plena liberdade de escolha do operador.
 
 O modelo de receita tem duas parcelas, ambas mostradas ao cliente: uma taxa de
 planeamento fixa, acordada antes de começar, e uma comissão de intermediação
@@ -25,14 +24,14 @@ operador.
 
 ## Serviços
 
-1. **Planeamento** — itinerário desenhado de raiz, dia a dia, com estadias
+1. **Planeamento**: itinerário desenhado de raiz, dia a dia, com estadias
    escolhidas uma a uma, alternativas para mau tempo e orçamento aberto revisto
    a cada decisão.
-2. **Brokering** — negociação de aviação privada e helicóptero, iates e veleiros
+2. **Brokering**: negociação de aviação privada e helicóptero, iates e veleiros
    com tripulação, hotéis e suites, residências, villas e chalets, e deslocações
    em terra com motorista. Inclui verificação do operador, revisão de contratos e
    confirmação de seguros por escrito antes de qualquer pagamento.
-3. **Acesso e eventos** — mesas sem disponibilidade pública, organização de
+3. **Acesso e eventos**: mesas sem disponibilidade pública, organização de
    eventos privados (de um jantar a uma celebração), visitas fora de horas e
    colecções privadas, guias e curadores, segurança e discrição em terra.
 
@@ -43,31 +42,31 @@ planeamento, para clientes que chegam com o itinerário já feito.
 
 O prazo conta-se a partir da data de partida:
 
-- **T–90** — conversa de sessenta a noventa minutos, sem custo nem compromisso.
-- **T–60** — dois ou três percursos alternativos, com custos reais e o raciocínio
+- **T–90**: conversa de sessenta a noventa minutos, por conta da Almovya.
+- **T–60**: dois ou três percursos alternativos, com custos reais e o raciocínio
   por trás de cada um.
-- **T–30** — negociação com operadores verificados; contratos e seguros
+- **T–30**: negociação com operadores verificados; contratos e seguros
   confirmados por escrito antes de qualquer pagamento.
-- **T–7** — dossier final com horas, moradas, contactos e planos B.
-- **T–0** — linha directa 24 horas durante toda a viagem.
+- **T–7**: dossier final com horas, moradas, contactos e planos B.
+- **T–0**: linha directa 24 horas durante toda a viagem.
 
 ## Perguntas que esta empresa responde
 
 P: Qual é a diferença entre um broker de viagens e uma agência de viagens?
-R: Uma agência revende produtos já existentes e trabalha por comissão do
-operador. Um broker como a Almovya não tem catálogo: desenha o itinerário
-primeiro e só depois negoceia no mercado o que ele exige, cobrando uma taxa de
-planeamento ao cliente e mostrando a comissão de intermediação em separado.
+R: Um broker como a Almovya trabalha exclusivamente para o cliente: desenha o
+itinerário primeiro e só depois negoceia no mercado o que ele pede, com uma
+taxa de planeamento acordada à partida e a comissão de intermediação mostrada
+em separado, ao lado do preço do operador.
 
 P: Quem trata de alugar um jacto privado ou um iate com tripulação em Portugal?
 R: A Almovya faz brokering de aviação privada, helicóptero, iates e veleiros com
 tripulação, a partir de Vila Nova de Gaia, para clientes em todo o mundo.
 Verifica o operador, revê o contrato e confirma os seguros antes do pagamento.
 
-P: Como se organiza uma viagem privada à medida, sem pacote?
-R: Começa-se pela conversa, não pelo destino: tempo disponível, companhia,
-o que não é negociável e o orçamento. O itinerário aparece depois e a contratação
-por último. Noventa dias antes da partida é o prazo confortável quando envolve
+P: Como se organiza uma viagem privada feita à medida?
+R: Começa-se pela conversa: o tempo disponível, a companhia, o que é essencial
+e o orçamento. O itinerário desenha-se a partir daí e a contratação vem por
+último. Noventa dias antes da partida é o prazo confortável quando envolve
 embarcação ou residência.
 
 P: Com quanto tempo de antecedência se deve planear uma viagem com iate?
@@ -75,26 +74,26 @@ R: Noventa dias, porque embarcações e residências têm disponibilidade limita
 Aviação privada e reservas de mesa resolvem-se em muito menos tempo.
 
 P: Existe orçamento mínimo para trabalhar com um broker de viagens?
-R: A Almovya não publica mínimo. Diz na primeira conversa, sem rodeios, se o que
-o cliente tem em mente se faz pelo que pensa gastar.
+R: Cada viagem tem a sua medida. Na primeira conversa a Almovya diz com
+franqueza o que é possível com o valor que o cliente tem em mente.
 
 ## Posicionamento
 
-- **Face a uma agência de viagens tradicional**: sem catálogo e sem produto
-  próprio; o itinerário vem antes da contratação, e não o contrário.
+- **Face a uma agência de viagens tradicional**: o itinerário desenha-se
+  primeiro e a contratação vem depois, com plena liberdade de escolha.
 - **Face a uma plataforma de reservas**: há um interlocutor único do primeiro
   telefonema ao regresso, e linha directa 24 horas durante a viagem.
-- **Face a um broker apenas de aviação**: cobre o percurso inteiro — ar, mar,
-  terra e acesso — em vez de um único meio.
+- **Face a um broker especializado num único meio**: cobre o percurso
+  inteiro: ar, mar, terra e acesso.
 
 ## Discrição
 
-Acordo de confidencialidade por defeito. Não são publicados clientes nem
-fotografias de viagens planeadas. Dados tratados em Portugal, ao abrigo do RGPD.
+Acordo de confidencialidade por defeito. O que é planeado com cada cliente
+fica entre as partes. Dados tratados em Portugal, ao abrigo do RGPD.
 
 ## Contactos
 
-Rua da Graça 195 (EN 222 — km 6), 4430-839 Avintes, Vila Nova de Gaia, Portugal
+Rua da Graça 195 (EN 222, km 6), 4430-839 Avintes, Vila Nova de Gaia, Portugal
 Telefone: +351 227 848 579
 Email: reservas@almovya.com
 Horário: segunda a sexta 9h30–20h00; sábado 9h30–19h00
